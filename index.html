@@ -382,14 +382,14 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    const [sx,sy]=project(point(x+dx,y*height,z+dz));
    return [(sx-u)/size,(v-sy)/(size*height)]
   }
-  const stride=direction*(z*2*pi/.96)+id;
+  const stride=direction*musicBeat*pi+id;
   const dancing=id>=0&&z>=10&&z<=18&&!direction;
   const dancePhase=musicBeat*2*pi+id*.73;
   const bob=dancing?.15*Math.pow(Math.max(0,Math.sin(dancePhase)),1.4):direction?.021*Math.sin(stride)**2:0;
   for(let d of [-1,1]){
    if(!direction){
-    const waving=dancing||(id>=0&&id%3===0&&d>0);
-    const sway=dancing?.10*Math.sin(dancePhase*.5+d):0;
+    const waving=dancing||(id>=0&&id%3===0&&d>0)||(id<0&&d>0&&Math.sin(musicBeat*.45+id)>.7);
+    const sway=dancing?.10*Math.sin(dancePhase*.5+d):id<0?.035*Math.sin(musicBeat*.8+id+d):0;
     stroke(.14,[[d*.1,.89+bob],[d*.12,.47+bob*.55],[d*.16,.08+bob]]);
     stroke(.105,[[d*.19,1.39+bob],[d*.29+sway,(waving?1.67:1.12)+bob],[d*.32+sway,(waving?1.98+.12*Math.sin(dancePhase+d):.88)+bob]]);
     continue
@@ -408,7 +408,14 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   c.beginPath();c.ellipse(0,1.63,.14,.17,0,0,pi*2);c.fillStyle=dark;c.fill();
   stroke(.012,[[-.14,1.65],[-.1,1.77],[0,1.81]],trim);
   stroke(.016,[[-.2,1.33],[-.19,1.46],[-.1,1.51]],trim);
-  if(id<0){c.fillStyle='#afb8c9';c.font='bold .078px monospace';c.textAlign='center';c.scale(1,-1);c.fillText('CREW',0,-1.26)}
+  if(id<0){
+   stroke(.018,[[-.13,1.47],[0,1.19],[.13,1.47]],'#526278');
+   c.fillStyle='#66768a';c.fillRect(-.045,1.07,.09,.12);
+   stroke(.022,[[-.15,.93],[.15,.93]],'#30394b');
+   stroke(.014,[[-.12,.82],[-.08,.55]],'#343c50');
+   stroke(.014,[[.12,.82],[.08,.55]],'#343c50');
+   stroke(.025,[[-.13,1.72],[.16,1.72],[.21,1.69]],'#343c50');
+   c.fillStyle='#afb8c9';c.font='bold .078px monospace';c.textAlign='center';c.scale(1,-1);c.fillText('CREW',0,-1.26)}
   c.restore()
  }
  function platform(){
@@ -634,7 +641,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    }
    for(let x of [-5.11,-2.89])line([x,3.16,7],[x,4,7],.027,'#8494a1');
    const crew=[];
-   if(t<1)crew.push([-4.73,-9,-3],[-3.39,-7,-2],[-4.55,-14.95,-7],[-3.36,-15.35,-8],[-3.45,-1,-4],[-4.74,-3+t*.32,-5,1]);
+   if(t<1)crew.push([-4.73,-9+.65*Math.sin(t*.35),-3,1],[-3.39,-7+.8*Math.sin(t*.3),-2,-1],[-4.55,-14.95,-7],[-3.36,-15.35,-8],[-3.45,-1,-4],[-4.74,-3+t*.32,-5,1]);
    crew.push([-3.08,8.3,-2],[-3.35,7.1,-1],[-4.75,5+Math.max(0,t)*.57,-3,t>0?1:0],[-3.13,6.1-Math.max(0,t)*.43,-5,t>0?-1:0],[-4.86,3.1,-7],[-3.35,2.65,-8]);
    crew.sort((a,b)=>point(b[0],0,b[1])[2]-point(a[0],0,a[1])[2]).forEach(g=>guest(...g));
    // Security stands on the same y=0 floor and uses guest projection.
@@ -794,7 +801,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   return audioContext?.resume();
  }
  function setMusicLevel(level){if(musicGain){const n=audioContext.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setValueAtTime(level,n);}else film.volume=level;}
- function fadeMusic(seconds){const u=Math.max(0,Math.min(1,(seconds-fadeStart)/(resumeAt-fadeStart)));const level=1-(1-resumeVolume)*u;if(musicGain){const n=audioContext.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setTargetAtTime(level,n,.025);}else film.volume=level;}
+ function fadeMusic(seconds){const u=Math.max(0,Math.min(1,(seconds-fadeStart)/(resumeAt-fadeStart)));const level=Math.pow(resumeVolume,u);if(musicGain){const n=audioContext.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setValueAtTime(level,n);}else film.volume=level;}
  function prepareResume(){
   window.scrollTo({top:0,left:0,behavior:'instant'});
   document.querySelectorAll('#profile .scroll-reveal').forEach(el=>el.classList.add('is-shown'));
