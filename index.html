@@ -572,6 +572,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   const stairTravel=Math.max(0,Math.min(1,(t-13)/3.81));
   const stairEase=stairTravel*stairTravel*(3-2*stairTravel);
   Z=forward+3.62*ease(7,14)+3.53*stairEase;
+  if(seconds<cue(6))Z=-17.2;else if(seconds<cue(12)){const u=(seconds-cue(6))/(cue(12)-cue(6));Z=-17.2+(Z+17.2)*u*u*(3-2*u);}
   Y=1.62+.025*Math.cos(musicBeat*2*pi)*step+1.48*ease(16.81,20);for(let i=0;i<4;i++){let z=13.1+i*.44;Y+=.21*easeZ(z)}function easeZ(z){let a=Math.max(0,Math.min(1,(Z-z+.22)/.32));return a*a*(3-2*a)}
   let angle=.17*Math.sin(musicBeat*pi/6)*ease(-17,-15)*(1-ease(-3,0))+.65*Math.sin(pi*ease(6.7,14.3));si=Math.sin(angle);co=Math.cos(angle);
   cy=h*(.53+.08*ease(1,3)-.09*ease(10,13)-.18*ease(14,19)+.09*ease(19,23));
@@ -625,12 +626,12 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    guest(-3.08,8.3,-2);guest(-3.35,7.7,-1);guest(-4.75,5+Math.max(0,t)*.57,-3,t>0?1:0);guest(-3.13,6.7-Math.max(0,t)*.43,-5,t>0?-1:0);guest(-4.86,3.1,-7);guest(-3.35,2.65,-8);
    // Security stands on the same y=0 floor and uses guest projection.
    const gu=Math.max(0,Math.min(1,(seconds-cue(2))/(cue(6)-cue(2))));
-   const gp=point(-4+1.05*gu*gu*(3-2*gu),0,-15.0);
-   if(seconds>=cue(6)&&gp[2]>=.45){
+   const gp=point(-4+1.15*gu*gu*(3-2*gu),0,-15.0);
+   if(seconds>=cue(2)&&gp[2]>=.12){
     const [u,v]=project(gp),size=f/gp[2];
     if(u>=-size&&u<=w+size){
      c.save();c.imageSmoothingEnabled=false;
-     c.drawImage(sprite,216,90,288,510,u-size*.51,v-size*1.81,size*1.02,size*1.81);
+     c.drawImage(sprite,144,141,288,456,u-size*.57,v-size*1.81,size*1.14,size*1.81);
      c.restore();
     }
    }
@@ -673,7 +674,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    r(-7,2,9,2,ink);r(1,1,7,4,player?edge:skin);r(1,1,6,2,player?ice:light);d.restore()
   }
   const n=Math.floor(time<firstHit?5*time/firstHit:5+15*(time-firstHit)/(2*beatLength)),b=[0,1,3,6,9,10,10,10,10,10,7,3][n]||0;
-  const out=Math.min(1,Math.max(0,(time-cue(2))/(cue(6)-cue(2)))),step=Math.round(24*out*out*(3-2*out));
+  const out=Math.min(1,Math.max(0,(time-cue(2))/(cue(6)-cue(2)))),step=0;
   const stride=Math.sin(out*6*Math.PI)*Math.sin(out*Math.PI);
   d.save();d.translate(step,-Math.round(Math.abs(stride)*2));
   for(let a of [-1,1]){
@@ -784,7 +785,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    stage.style.opacity=1-u*u*(3-2*u);
   }
   if(now-lastDraw>31){
-   sprite.hidden=seconds>=cue(6);
+   sprite.hidden=seconds>=cue(2);
    guard(seconds);
    render(seconds);
    q('.meter').style.transform='scaleX('+seconds/resumeAt+')';
