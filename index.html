@@ -897,10 +897,11 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
 </script><script>(()=>{if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const items=[...document.querySelectorAll('main #profile .hero,main #profile .stats,main #profile>p,main section:not(#profile)>h2,main section:not(#profile)>.layout,main .editorial-media figure,main .feature-photo,main .profile-copy,main #portfolio>.gallery,main footer')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-shown');observer.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -12px 0px'});function init(){items.forEach((el,i)=>{el.style.setProperty('--delay',el.matches('figure:nth-child(2)')?'130ms':'0ms');el.classList.add('scroll-reveal');observer.observe(el)})}const intro=document.getElementById('responsive-opening');if(intro&&!intro.hidden){const watch=new MutationObserver(()=>{if(intro.hidden){watch.disconnect();init()}});watch.observe(intro,{attributes:true,attributeFilter:['hidden']})}else init()})();</script><script>(()=>{const d=document.querySelector('dialog');document.querySelectorAll('main .tile img,main .feature-photo img').forEach(img=>{img.addEventListener('click',()=>{d.querySelector('img').alt=img.alt;d.querySelector('img').src=img.src;d.showModal()})});document.getElementById('close').addEventListener('click',()=>d.close())})();</script><dialog id="mail-options" aria-labelledby="mail-heading">
 <h2 id="mail-heading">Email Benjamin J. Cruz</h2>
 <a href="mailto:BenjaminJCruz5@gmail.com">Default mail app</a>
-<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=BenjaminJCruz5%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
-<a href="https://outlook.live.com/mail/0/deeplink/compose?to=BenjaminJCruz5%40gmail.com" target="_blank" rel="noopener noreferrer">Outlook</a>
-<a href="https://outlook.office.com/mail/deeplink/compose?to=BenjaminJCruz5%40gmail.com" target="_blank" rel="noopener noreferrer">Microsoft 365</a>
-<a href="https://compose.mail.yahoo.com/?to=BenjaminJCruz5%40gmail.com" target="_blank" rel="noopener noreferrer">Yahoo Mail</a>
+<a href="googlegmail:///co?to=BenjaminJCruz5%40gmail.com">Gmail app</a>
+<a href="ms-outlook://compose?to=BenjaminJCruz5%40gmail.com">Outlook app</a>
+<a href="ms-outlook://compose?to=BenjaminJCruz5%40gmail.com">Microsoft 365 (Outlook app)</a>
+<a href="ymail://mail/compose?to=BenjaminJCruz5%40gmail.com">Yahoo Mail app</a>
+<p><small>Choose an installed mail app. If it does not open, use your default mail app or copy the address.</small></p>
 <button type="button" id="copy-email" aria-live="polite">Copy email address</button>
 <input hidden readonly aria-label="Email address">
 <form method="dialog"><button>Cancel</button></form>
