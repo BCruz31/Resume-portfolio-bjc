@@ -619,16 +619,18 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    for(let x of [-5.11,-2.89])line([x,3.16,7],[x,4,7],.027,'#8494a1');
    if(t<1){guest(-4.73,-9,-3);guest(-3.39,-7,-2);guest(-4.55,-14.95,-7);guest(-3.36,-15.35,-8);guest(-3.45,-1,-4);guest(-4.74,-3+t*.32,-5,1)}
    guest(-3.08,8.3,-2);guest(-3.35,7.7,-1);guest(-4.75,5+Math.max(0,t)*.57,-3,t>0?1:0);guest(-3.13,6.7-Math.max(0,t)*.43,-5,t>0?-1:0);guest(-4.86,3.1,-7);guest(-3.35,2.65,-8);
-   // Security uses the same floor projection and depth clipping as hallway crew.
-   const progress=Math.max(0,Math.min(1,(seconds-cue(1))/(cue(4)-cue(1))));
-   const gx=-4+1.05*progress*progress*(3-2*progress);
-   const foot=point(gx,0,-14.5);
-   if(foot[2]>=.45){
-    const [u,v]=project(foot),size=f/foot[2],height=1.85*size,width=height*96/170;
-    if(u>=-size&&u<=w+size){
-     c.save();c.imageSmoothingEnabled=false;
-     c.drawImage(sprite,48,30,96,170,u-width/2,v-height,width,height);
-     c.restore();
+   // Match the original foreground sprite at the handoff, then project a fixed world position.
+   if(seconds>=cue(4)){
+    const initialDepth=1.85*f/(h*.60);
+    const guardZ=-17.2+18*((pathTime(cue(4))+17.5)/18.4)+initialDepth;
+    const foot=point(-3.05,0,guardZ);
+    if(foot[2]>=.45){
+     const [u,v]=project(foot),size=f/foot[2],height=1.85*size,width=height*96/170;
+     if(u>=-size&&u<=w+size){
+      c.save();c.imageSmoothingEnabled=false;
+      c.drawImage(sprite,48,30,96,170,u-width/2,v-height,width,height);
+      c.restore();
+     }
     }
    }
    if(t>-5&&t<6.2)sign(-4,2.84,7,2.55,.84,'01  /  BACKSTAGE','CREW LEADERSHIP',amber)
@@ -660,7 +662,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    r(-7,2,9,2,ink);r(1,1,7,4,player?edge:skin);r(1,1,6,2,player?ice:light);d.restore()
   }
   const n=Math.floor(time<firstHit?5*time/firstHit:5+15*(time-firstHit)/(2*beatLength)),b=[0,1,3,6,9,10,10,10,10,10,7,3][n]||0;
-  const out=Math.min(1,Math.max(0,(time-cue(1))/(cue(4)-cue(1)))),step=0;
+  const out=Math.min(1,Math.max(0,(time-cue(1))/(cue(4)-cue(1)))),step=Math.round(24*out*out*(3-2*out));
   const stride=Math.sin(out*6*Math.PI)*Math.sin(out*Math.PI);
   d.save();d.translate(step,-Math.round(Math.abs(stride)*2));
   for(let a of [-1,1]){
@@ -745,7 +747,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    stage.style.opacity=1-u*u*(3-2*u);
   }
   if(now-lastDraw>31){
-   sprite.hidden=true;
+   sprite.hidden=seconds>=cue(4);
    guard(Math.min(seconds,cue(4)));
    render(seconds);
    q('.meter').style.transform='scaleX('+seconds/44+')';
@@ -767,7 +769,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  function show(){
   document.documentElement.classList.add('screening');
   document.querySelectorAll('header,main').forEach(el=>el.inert=true);
-  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=true;sprite.style.opacity="1";sprite.style.transform="none";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
+  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=false;sprite.style.opacity="1";sprite.style.transform="none";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
  }
  function close(){
   if(stage.hidden)return;
