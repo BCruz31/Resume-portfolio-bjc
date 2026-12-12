@@ -620,20 +620,6 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    for(let x of [-5.11,-2.89])line([x,3.16,7],[x,4,7],.027,'#8494a1');
    if(t<1){guest(-4.73,-9,-3);guest(-3.39,-7,-2);guest(-4.55,-14.95,-7);guest(-3.36,-15.35,-8);guest(-3.45,-1,-4);guest(-4.74,-3+t*.32,-5,1)}
    guest(-3.08,8.3,-2);guest(-3.35,7.7,-1);guest(-4.75,5+Math.max(0,t)*.57,-3,t>0?1:0);guest(-3.13,6.7-Math.max(0,t)*.43,-5,t>0?-1:0);guest(-4.86,3.1,-7);guest(-3.35,2.65,-8);
-   // Match the original foreground sprite at the handoff, then project a fixed world position.
-   if(seconds>=cue(4)){
-    const initialDepth=1.85*f/(h*.60);
-    const guardZ=-17.2+18*((pathTime(cue(4))+17.5)/18.4)+initialDepth;
-    const foot=point(-3.05,0,guardZ);
-    if(foot[2]>=.45){
-     const [u,v]=project(foot),size=f/foot[2],height=1.85*size,width=height*96/170;
-     if(u>=-size&&u<=w+size){
-      c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-      c.drawImage(sprite,216,90,288,510,u-width/2,v-height,width,height);
-      c.restore();
-     }
-    }
-   }
    if(t>-5&&t<6.2)sign(-4,2.84,7,2.55,.84,'01  /  BACKSTAGE','CREW LEADERSHIP',amber)
   }
 
@@ -701,7 +687,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   p('#24262b',64,47,74,49,82,59,69,63);p('#42454b',65,47,74,48,81,55,72,51);
   p('#161616',68,60,81,56,82,59,68,63);r(70,75,11,10,ink);r(72,77,8,3,mid);r(72,83,7,3,shade);
   // White security lettering on black uniform.
-  d.save();d.fillStyle='#ffffff';d.font='bold 8px monospace';d.textAlign='center';d.textBaseline='top';d.fillText('SECURITY',49,52,48);d.restore();
+  d.save();d.fillStyle='#ffffff';d.font='bold 8px monospace';d.textAlign='center';d.textBaseline='top';d.fillText('SECURITY',49,53,48);d.restore();
   // Lanyard starts on upper chest, well below the head and ears.
   p(ink,36,58,40,58,49,70,58,58,62,58,51,73,47,73);
   p(ice,37,58,39,58,49,70,59,58,61,58,50,72,48,72);
@@ -769,8 +755,13 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    stage.style.opacity=1-u*u*(3-2*u);
   }
   if(now-lastDraw>31){
-   sprite.hidden=seconds>=cue(4);
+   sprite.hidden=false;
    guard(Math.min(seconds,cue(4)));
+   const u=Math.max(0,Math.min(1,(seconds-cue(4))/(cue(9)-cue(4))));
+   const depth=1-.72*u;
+   sprite.style.transform='translateX('+(u*55/depth)+'%) scale('+(1/depth)+')';
+   sprite.style.transformOrigin='50% 85%';
+   sprite.hidden=u>=1;
    render(seconds);
    q('.meter').style.transform='scaleX('+seconds/resumeAt+')';
    lastDraw=now
