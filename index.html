@@ -152,7 +152,7 @@ html.screening{overflow:hidden}
  mobile.addEventListener('change',update);
 })();
 </script><dialog><button id="close">Close ×</button><img alt="Expanded project photograph"/></dialog><script>const vs=document.querySelectorAll('.gallery video');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.5});vs.forEach(v=>io.observe(v));}</script><div id="stage" hidden role="dialog" aria-modal="true" aria-label="Benjamin J. Cruz showreel">
-<audio preload="metadata" src="limitless.mp3"></audio><canvas aria-label="Walk from backstage to the front-of-house console"></canvas><div class="mark"><small>BENJAMIN J. CRUZ</small>BACKSTAGE ACCESS</div><div class="pass"><button id="enter" aria-label="Tap security to enter backstage with sound">
+<audio preload="metadata" src="limitless.mp3"></audio><canvas aria-label="Walk backstage to three consoles overlooking a dancing performer, moving lights and a dragon LED show"></canvas><div class="mark"><small>BENJAMIN J. CRUZ</small>BACKSTAGE ACCESS</div><div class="pass"><button id="enter" aria-label="Tap security to enter backstage with sound">
 <svg viewBox="0 0 360 580" aria-hidden="true">
 <defs>
 <linearGradient id="shirt"><stop stop-color="#6393a9"/><stop offset=".06" stop-color="#203143"/><stop offset=".55" stop-color="#111923"/><stop offset=".94" stop-color="#060b13"/><stop offset="1" stop-color="#ea6042"/></linearGradient>
@@ -239,6 +239,95 @@ html.screening{overflow:hidden}
   c.restore()
  }
  const blue='#32d9ff',pink='#fc3d97',amber='#ffb838';
+ const feed=document.createElement('canvas'),g=feed.getContext('2d');
+ feed.width=720;feed.height=360;
+ const dragon=new Path2D('M8 366 Q-5 269 107 185 L29 202 92 151 5 112 101 114 40 24 179 92 153 51 232 116 275 127 269 143 322 162 318 188 296 186 290 201 285 184 265 183 259 201 253 183 216 178 242 205 301 215 276 236 206 214 Q132 264 197 366Z');
+ function visuals(beat){
+  let bg=g.createRadialGradient(360,256,12,360,221,380);
+  bg.addColorStop(0,'#fff9d8');bg.addColorStop(.34,'#ff932f');bg.addColorStop(.68,'#b21650');bg.addColorStop(1,'#190c39');
+  g.fillStyle=bg;g.fillRect(0,0,720,360);
+  for(let i=0;i<85;i++){
+   g.fillStyle=i%2?'#fff9ab':'#ff6833';
+   g.fillRect((i*93+25*Math.sin(t*2+i))%720,360-(i*61+t*(33+i%7*14))%360,2+i%4,5+i%6)
+  }
+  for(let side of [1,-1]){
+   g.save();g.translate(side===1?0:720,0);g.scale(side,1);
+   g.translate(6*Math.sin(t*2),10*Math.sin(t*2.6+side));
+   g.fillStyle='#210c2d';g.strokeStyle='#ffce71';g.lineWidth=4;g.fill(dragon);g.stroke(dragon);
+   g.fillStyle='#ff6634';g.fill(new Path2D('M28 334Q48 249 168 190L117 255 152 240 104 312 102 275Z M75 66L186 112 155 120Z M88 140L175 132 144 153Z'));
+   g.fillStyle='#fffcd5';g.fill(new Path2D('M184 117L248 141 221 146Z M297 162L311 167 302 171Z'));
+   for(let i=0;i<12;i++){
+    g.fillStyle=i%2?'#fff08f':'#ff6629';
+    g.beginPath();g.moveTo(300,199);g.lineTo(385+beat*34,197+24*Math.sin(i+t*12));g.lineTo(317,192+i);g.fill()
+   }
+   g.restore()
+  }
+  if(t>23){
+   g.fillStyle='#070519bd';g.fillRect(0,0,720,130);
+   g.fillStyle='#ffdc85';g.textAlign='center';g.font='bold 24px monospace';g.fillText('18+ YEARS   /   LIVE EVENTS',360,37);
+   g.fillStyle='white';g.font='900 62px system-ui';g.fillText('BENJAMIN J. CRUZ',360,105,675)
+  }
+  g.fillStyle='#140b2933';for(let y=0;y<360;y+=5)g.fillRect(0,y,720,1)
+ }
+ function screen(x,y,z,width,height){
+  let p=point(x,y,z);if(p[2]<1)return;
+  let [u,v]=project(p),a=width*f*co/p[2],b=height*f/p[2];
+  c.drawImage(feed,u-a/2,v-b/2,a,b)
+ }
+ function performer(){
+  let phase=(t-.25)*3.96,s=Math.sin(phase),bounce=Math.abs(Math.cos(phase)),dir=Math.cos(phase*.5);
+  let [u,v]=project(point(1.2*Math.sin(phase*.5),2.08,33));
+  let scale=f/(33-Z);
+  c.save();c.translate(u,v);c.scale(scale,-scale);c.lineCap='round';c.lineJoin='round';
+  const ink='#030411';
+  function limb(width,...pts){
+   c.lineWidth=width;c.strokeStyle=ink;c.beginPath();for(let [x,y] of pts)c.lineTo(x,y);c.stroke()
+  }
+  let hip=1.03-.17*bounce,chest=hip+.76,lean=.23*s;
+  for(let d of [-1,1]){
+   let lift=.35*Math.max(0,d*s)**3,foot=d*(.48+.13*bounce),knee=foot*.82+d*.2*bounce;
+   limb(.275,[d*.13,hip],[knee,.56+lift],[foot,.12+lift]);
+   limb(.18,[foot,.1+lift],[foot+d*.22,.1+lift])
+  }
+  limb(.65,[0,hip+.14],[lean,chest-.12]);
+  limb(.21,[lean-.22,chest-.1],[lean-.6,chest-.32],[lean-.05,chest+.19]);
+  limb(.084,[lean-.61,chest+.13],[lean-.12,chest+.21]);limb(.14,[lean-.57,chest+.14],[lean-.52,chest+.15]);
+  limb(.2,[lean+.22,chest-.11],[lean+.64,chest+.14+.4*dir],[lean+.76+.24*s,chest+.48+.62*dir]);
+  c.fillStyle=ink;c.beginPath();c.ellipse(lean,chest+.27,.245,.305,.15*s,0,2*pi);c.fill();
+  limb(.075,[lean-.34,chest+.42],[lean+.18,chest+.44]);
+  c.restore()
+ }
+ function consoleBank(){
+  floor(-2,1,18,2,20.5,'#202d40');
+  for(let j=-1;j<=1;j++){
+   const x=j*.94,col=j<0?blue:j>0?pink:amber;
+   wall(x-.45,1,20.2,x+.45,1.74,'#040915');
+   wall(x-.45,1.72,20.2,x+.45,1.74,col);
+   if(!j){
+    screen(0,1.41,20.19,.83,.415);
+    floor(-.45,1,19.42,.45,20.22,'#576574');for(let k=0;k<5;k++)for(let key=0;key<12;key++){let a=-.41+key*.069;floor(a,1,19.73+k*.084,a+.058,19.79+k*.084,'#0c1320')}floor(-.13,1,19.46,.13,19.69,'#253245')
+   }else{
+    for(let i=0;i<14;i++){
+     const a=x-.4+i*.057;
+     wall(a,1.1,20.19,a+.038,1.14+.38*Math.abs(Math.sin(i*13+t*3)),col)
+    }
+   }
+   let [u,v]=project(point(x,1.64,20.19));c.textAlign='center';c.fillStyle=col;
+   c.font='bold '+(.086*f/(20.19-Z))+'px monospace';c.fillText(['LIGHTING','RESOLUME','AUDIO'][j+1],u,v);
+   floor(x-.45,1,18.15,x+.45,19.44,'#0b1121');
+   for(let i=0;i<8;i++){
+    let a=x-.395+i*.103;
+    if(j===1){
+     floor(a,1,18.3,a+.065,19.3,'#233245');
+     let q=18.73+.23*Math.sin(t*2+i);floor(a-.006,1,q,a+.077,q+.1,'#f1fbff')
+    }else for(let k=0;k<6;k++){
+     let q=18.4+k*.165;
+     floor(a,1,q,a+.08,q+.124,(i+k+Math.floor(t*3))%5===0?amber:j===0?'#763859':col)
+    }
+   }
+  }
+  wall(-2,0,18,2,1,'#070c15');wall(-2,.95,18,2,1,blue)
+ }
  function stage(){
   wall(-23,0,43,23,17,'#090b21');
   floor(-23,0,14,23,44,'#101127');
@@ -254,16 +343,18 @@ html.screening{overflow:hidden}
    wall(x-.37,1,40,x+.37,top,'#24155b');
    for(let j=0;j<12;j++)wall(x-.37,1+j*(top-1)/12,40,x+.37,1.07+j*(top-1)/12,col)
   }
+  visuals(beat);screen(0,5.25,38,13.8,6.9);
   for(let i=-4;i<=4;i++){
    let x=i*2.2,ex=x+Math.sin(t*1.24+i)*8,col=i%2?blue:pink;
    c.globalCompositeOperation='lighter';
-   poly(col+'23',[x-.07,10,37],[x+.07,10,37],[ex+1.3,0,25],[ex-1.3,0,25]);
+   poly(col+'36',[x-.07,10,37],[x+.07,10,37],[ex+1.05,1.6,31],[ex-1.05,1.6,31]);
    glow(x,10,37,.75+.6*beat,col);c.globalCompositeOperation='source-over'
   }
   wall(-10,0,37,10,1.6,'#050611');wall(-10,1.44,37,10,1.55,blue);
-  sign(0,5.1,38,10.6,4.1,t<21?'B J C   /   LIVE':'18+ YEARS  •  LIVE EVENTS',t<21?'SHOWTIME':'BENJAMIN J. CRUZ',t<21?blue:amber);
+  wall(-3.5,1.45,33,3.5,2.08,'#060b15');wall(-3.5,2,33,3.5,2.08,amber);
+  glow(0,2.7,34,2.8,amber);performer();
   for(let i of [-1,1]){
-   for(let j=0;j<6;j++)wall(i*5.7,8-j*.64,36,i*6.6,7.42-j*.64,'#020409');
+   for(let j=0;j<6;j++)wall(i*6.45,8-j*.64,36,i*7.25,7.42-j*.64,'#020409');
    for(let j=0;j<6;j++)glow(i*(1.3+j*1.45),1.7,36,.48+beat*.38,amber)
   }
   for(let k=0;k<16;k++){
@@ -276,22 +367,7 @@ html.screening{overflow:hidden}
     if(id%6===0){line([x,y-.34,z],[x+.26*Math.sin(id+t),y+.44,z],.085,'#0a0a17');c.fillStyle=id%4?pink:blue;c.fillRect(u-r,v-r*1.32,1.7*r,.23*r)}
    }
   }
-  if(Z<19.6){
-   for(let j=0;j<2;j++){
-    let x=j?1.05:-1.05;
-    wall(x-.61,1.06,20.2,x+.61,1.86,'#02060b');
-    for(let i=0;i<23;i++){let a=x-.54+i*.047;wall(a,1.16,20.2,a+.032,1.25+.46*Math.abs(Math.sin(i*42+t*3)),j?pink:blue)}
-   }
-   floor(-3,1,18,3,20.5,'#202d40');
-   for(let i=-21;i<=21;i++){
-    let x=i*.135;
-    floor(x-.055,1,18.2,x+.055,20.25,'#0c1320');
-    for(let j=0;j<6;j++)floor(x-.04,1,19.2+j*.15,x+.04,19.27+j*.15,j===1?amber:i%5?blue:pink);
-    floor(x-.008,1,18.35,x+.008,19.1,'#9aabc4');
-    let a=18.72+.28*Math.sin(i*12+t*.5);floor(x-.05,1,a,x+.05,a+.11,'#f4fcff')
-   }
-   wall(-3,0,18,3,1,'#070c15');wall(-3,.95,18,3,1,blue)
-  }
+  consoleBank()
  }
  return function render(seconds){
   t=seconds;
@@ -301,12 +377,12 @@ html.screening{overflow:hidden}
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   let step=1-ease(16,19);
   X=-4+4*ease(7,14)+.034*Math.sin(t*4)*step;
-  Z=.8+8*ease(.9,9.5)+5*ease(7,15)+2.46*ease(14,21);
+  Z=.8+8*ease(.9,9.5)+5*ease(7,15)+2.15*ease(14,21);
   Y=1.62+.025*Math.cos(t*8)*step+1.48*ease(12,19);
   let angle=.65*Math.sin(pi*ease(6.7,14.3));si=Math.sin(angle);co=Math.cos(angle);
   cy=h*(.53+.08*ease(1,3)-.09*ease(10,13)-.18*ease(14,19)+.09*ease(19,23));
   f=Math.min(w*.99,h*.87);
-  if(w<h)f=mix(f,w*1.38,ease(12,17));
+  f=mix(f,Math.min(w*1.26,h*.74),ease(12,17));
   c.fillStyle='#050712';c.fillRect(0,0,w,h);
   if(t>6)stage();
   floor(-15,0,-1,15,18,'#111927');
