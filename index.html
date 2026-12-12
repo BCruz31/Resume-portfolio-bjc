@@ -564,8 +564,11 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   // Keep moving through the hallway join, then decelerate into the turn.
   const hall=(t+17.5)/18.4,turn=(t-.9)/8.6;
   const forward=t< -17.5?-17.2:t<.9?-17.2+18*hall:t<9.5?.8+8*turn*(1+turn*(1-turn)):8.8;
-  Z=forward+3.62*ease(7,14)+3.53*ease(13,20);
-  Y=1.62+.025*Math.cos(musicBeat*2*pi)*step+1.48*ease(16,20);for(let i=0;i<4;i++){let z=13.1+i*.44;Y+=.21*easeZ(z)}function easeZ(z){let a=Math.max(0,Math.min(1,(Z-z+.22)/.32));return a*a*(3-2*a)}
+  // Accelerate through the FOH stair flight on the musical transition.
+  const stairTravel=Math.max(0,Math.min(1,(t-13)/3.81));
+  const stairEase=stairTravel*stairTravel*(3-2*stairTravel);
+  Z=forward+3.62*ease(7,14)+3.53*stairEase;
+  Y=1.62+.025*Math.cos(musicBeat*2*pi)*step+1.48*ease(16.81,20);for(let i=0;i<4;i++){let z=13.1+i*.44;Y+=.21*easeZ(z)}function easeZ(z){let a=Math.max(0,Math.min(1,(Z-z+.22)/.32));return a*a*(3-2*a)}
   let angle=.17*Math.sin(musicBeat*pi/6)*ease(-17,-15)*(1-ease(-3,0))+.65*Math.sin(pi*ease(6.7,14.3));si=Math.sin(angle);co=Math.cos(angle);
   cy=h*(.53+.08*ease(1,3)-.09*ease(10,13)-.18*ease(14,19)+.09*ease(19,23));
   cy-=h*.235*ease(9,12.6)*(1-ease(14,16.8));
