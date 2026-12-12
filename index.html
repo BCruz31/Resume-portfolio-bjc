@@ -111,11 +111,11 @@ main .scroll-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s
 html.screening{overflow:hidden}
 #stage[hidden],#stage [hidden]{display:none!important}
 #stage{position:fixed;inset:0;z-index:2147483646;overflow:hidden;background:#030507;color:white;text-align:center;font:600 13px system-ui}
-#stage>canvas{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.65) blur(1px);transition:filter .8s}
+#stage>canvas{position:absolute;inset:0;width:100%;height:100%;filter:none;transition:filter .8s}
 #stage.running>canvas{filter:none}
 #stage button{cursor:pointer;touch-action:manipulation;color:white;font:600 13px system-ui;border-radius:24px;border:1px solid #ffffff50;background:#06090cde;min-height:44px;padding:0 15px}
 #stage #enter{position:absolute;left:50%;transform:translateX(-50%);top:32%;width:min(65vw,26vh);height:60%;border:0;padding:0;background:none;outline-offset:-6px}
- #stage #sprite{position:absolute;inset:0;left:-50%;width:200%;height:166.667%;top:-23.81%;object-fit:fill;object-position:center top;image-rendering:pixelated;pointer-events:none}#stage #enter:focus:not(:focus-visible){outline:none} #music{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:2000;border-radius:18px;padding:9px 12px;font:600 12px system-ui;background:#101a28;color:#a9eaff;border:1px solid #365b77}html.screening #music{display:none}@media print{#music{display:none}}
+ #stage #sprite{position:absolute;inset:0;left:-50%;width:200%;height:205%;top:-62.143%;object-fit:fill;object-position:center top;image-rendering:pixelated;pointer-events:none}#stage #enter:focus:not(:focus-visible){outline:none} #music{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:2000;border-radius:18px;padding:9px 12px;font:600 12px system-ui;background:#101a28;color:#a9eaff;border:1px solid #365b77}html.screening #music{display:none}@media print{#music{display:none}}
 #stage .invite{position:absolute;top:-21%;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap;padding:13px 21px;font:900 14px system-ui;letter-spacing:.1em;background:#ffc33e;color:#141619;border-radius:5px;box-shadow:0 5px 18px #0009}
 #stage .mark{position:absolute;top:max(5%,env(safe-area-inset-top));width:100%;font:900 clamp(24px,7vmin,58px)/1.12 system-ui;letter-spacing:-.03em}
 #stage .mark small{display:block;font:700 12px monospace;color:#ffca49;letter-spacing:.17em;margin-bottom:9px}
@@ -496,6 +496,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    brush.fillStyle=color;brush.font='bold 15px monospace';brush.fillText('BJC   /   PRODUCTION   '+String(i+1).padStart(2,'0'),16,369);
    brush.fillStyle='white';brush.font='900 26px system-ui';brush.fillText(title,16,403,267)
   };
+  img.addEventListener('load',()=>{if(!introStage.hidden&&!introStage.classList.contains('running'))requestAnimationFrame(()=>render(0));});
   img.src=src;return paper
  });
  const motionPosters=["ScreenRecording_12-12-2026%2014-00-11_1-converted%202.mp4","ScreenRecording_12-12-2026%2014-01-09_1-converted%202.mp4","ScreenRecording_12-12-2026%2014-05-33_1-converted%202.mp4","backstage.mp4","reel.mp4"].map((src,i)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';v.loop=true;v.src=src;return v});
@@ -504,7 +505,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  function posters(){
   updateMotionPosters();
   for(let i=prints.length-1;i>=0;i--){
-   let z=-13.6+Math.floor(i/2)*3.45,dir=i%2?1:-1;
+   let z=-15.1+Math.floor(i/2)*3.45,dir=i%2?1:-1;
    if(z<Z+.4||z>Z+18)continue;
    const left=point(-4+dir*1.56,2.98,z-.68),right=point(-4+dir*1.01,2.98,z+.68);
    if(left[2]<.18||right[2]<.18)continue;
@@ -558,7 +559,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   for(const mark of accents){if(mark>seconds)break;age=seconds-mark}
   hit=Math.exp(-age*7);
   pulse=Math.pow(.5+.5*Math.cos(musicBeat*2*pi),4);
-  const ratio=Math.min(1.6,1100/Math.max(innerHeight,innerWidth));
+  const ratio=Math.min(devicePixelRatio||1,2,1800/Math.max(innerHeight,innerWidth));
   w=Math.round(canvas.clientWidth*ratio);h=Math.round(canvas.clientHeight*ratio);
   if(!w||!h)return;
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -706,7 +707,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   r(48,71,2,3,'#bfc5cc');
   r(40,74,18,9,ink);r(41,75,16,7,white);
   r(42,76,5,5,navy);r(48,76,8,2,mid);r(48,79,7,1,mid);
-  d.save();d.translate(48,48+Math.round(b*.18));d.scale(.48,.37);d.imageSmoothingEnabled=false;d.translate(-48,-48);
+  d.save();d.translate(48,48+Math.round(b*.18));d.scale(.65,.65);d.imageSmoothingEnabled=false;d.translate(-48,-48);
   p(ink,21,24,15,22,23,17,18,11,32,12,31,5,41,8,54,2,53,6,68,5,65,10,79,12,73,17,80,25,74,25,72,38,62,46,53,51,41,51,29,44,23,37);
   p(shade,28,24,56,13,68,22,65,40,53,49,42,49,29,40);
   p(skin,29,25,56,16,62,24,60,39,51,46,41,46,31,40);
