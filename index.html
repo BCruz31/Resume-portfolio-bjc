@@ -729,9 +729,16 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    stage.style.opacity=1-u*u*(3-2*u);
   }
   if(now-lastDraw>31){
-   sprite.hidden=seconds>=cue(5);
-   sprite.style.opacity=String(1-Math.max(0,Math.min(1,(seconds-cue(4))/(cue(5)-cue(4)))));
-   if(!sprite.hidden)guard(seconds);
+   // Guard finishes his step, then stays at the doorway as the camera passes.
+   const distance=Math.max(0,pathTime(seconds)-pathTime(cue(4)));
+   const depth=Math.max(.12,2.8-distance);
+   const perspective=2.8/depth;
+   const lateral=stage.clientWidth*.22*(perspective-1);
+   sprite.hidden=distance>=2.68;
+   sprite.style.opacity="1";
+   sprite.style.transformOrigin="50% 70%";
+   sprite.style.transform='translateX('+lateral+'px) scale('+perspective+')';
+   if(!sprite.hidden)guard(Math.min(seconds,cue(4)));
    render(seconds);
    q('.meter').style.transform='scaleX('+seconds/44+')';
    lastDraw=now
@@ -752,7 +759,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  function show(){
   document.documentElement.classList.add('screening');
   document.querySelectorAll('header,main').forEach(el=>el.inert=true);
-  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=false;sprite.style.opacity="1";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
+  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=false;sprite.style.opacity="1";sprite.style.transform="none";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
  }
  function close(){
   if(stage.hidden)return;
