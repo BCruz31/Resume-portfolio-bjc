@@ -627,7 +627,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    // Security stands on the same y=0 floor and uses guest projection.
    const gu=Math.max(0,Math.min(1,(seconds-cue(2))/(cue(6)-cue(2))));
    const gp=point(-4+1.15*gu*gu*(3-2*gu),0,-15.0);
-   if(seconds>=cue(2)&&gp[2]>=.12){
+   if(gp[2]>=.12){
     const [u,v]=project(gp),size=f/gp[2];
     if(u>=-size&&u<=w+size){
      c.save();c.imageSmoothingEnabled=false;
@@ -791,7 +791,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    stage.style.opacity=1-u*u*(3-2*u);
   }
   if(now-lastDraw>31){
-   sprite.hidden=seconds>=cue(2);
+   sprite.hidden=true;
    guard(seconds);
    render(seconds);
    q('.meter').style.transform='scaleX('+seconds/resumeAt+')';
@@ -814,7 +814,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  function show(){
   document.documentElement.classList.add('screening');
   document.querySelectorAll('header,main').forEach(el=>el.inert=true);
-  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=false;sprite.style.opacity="1";sprite.style.transform="none";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
+  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=true;sprite.style.opacity="1";sprite.style.transform="none";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
  }
  function close(){
   if(stage.hidden)return;
