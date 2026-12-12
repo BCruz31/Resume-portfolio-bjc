@@ -184,7 +184,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
 </script><dialog><button id="close">Close ×</button><img alt="Expanded project photograph"/></dialog><script>const vs=document.querySelectorAll('.gallery video');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.5});vs.forEach(v=>io.observe(v));}</script><button type="button" id="music">♫ Music off</button><div id="stage" hidden role="dialog" aria-modal="true" aria-label="Benjamin J. Cruz showreel">
 <audio preload="auto" src="gallery-mix.mp3"></audio><canvas aria-label="Walk backstage to three consoles overlooking a dancing performer, moving lights and a synchronized LED show"></canvas><div class="mark"><small>BENJAMIN J. CRUZ</small>BACKSTAGE ACCESS</div><div class="pass"><button id="enter" aria-label="Fist bump security to enter backstage with sound">
 <canvas id="sprite" width="192" height="210" aria-hidden="true"></canvas>
-<span class="invite">FIST BUMP <b>→</b></span></button><p role="status">Tap the guard · Sound on · 44 sec</p></div><div class="controls"><button hidden id="silence">Mute</button><button hidden id="pause">Pause</button><button id="bypass">Skip to résumé</button></div>
+<span class="invite">FIST BUMP <b>→</b></span></button><p role="status">Tap the guard · Sound on · 28 sec</p></div><div class="controls"><button hidden id="silence">Mute</button><button hidden id="pause">Pause</button><button id="bypass">Skip to résumé</button></div>
 <div class="meter"></div></div>
 <script>
 (()=>{
@@ -522,8 +522,9 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const cards=[
   [8,13,'18+ YEARS','IN LIVE EVENTS','Audiovisual operations'],
   [24,29,'CREW','LEADERSHIP','Recruiting  •  Scheduling  •  Training'],
-  [40,44,'TECHNICAL','PRODUCTION','Audio  •  Lighting  •  Staging'],
-  [51,56,'LED WALL','MAPPING','NovaLCT  •  Resolume']
+  [30,35,'TECHNICAL','PRODUCTION','Audio  •  Lighting  •  Staging'],
+  [35,40,'LED WALL','MAPPING','NovaLCT  •  Resolume'],
+  [40,44,'YOU ARE NOW','EXPERIENCING','']
  ];
  function trailerCard(clock){
   for(let [start,end,first,second,caption] of cards){
@@ -637,6 +638,16 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   }
 
   let v=c.createRadialGradient(w/2,h*.47,w*.18,w/2,h*.47,Math.max(w,h)*.77);v.addColorStop(0,'#00000000');v.addColorStop(1,'#01040bcc');c.fillStyle=v;c.fillRect(0,0,w,h);trailerCard(seconds);
+  if(seconds>=cue(49)){
+   const alpha=Math.min(1,(seconds-cue(49))/.55);
+   c.save();c.globalAlpha=alpha;c.fillStyle='#050712';c.fillRect(0,0,w,h);
+   c.textAlign='center';c.textBaseline='middle';
+   const size=Math.min(w*.085,h*.085);
+   c.fillStyle='#fff';c.font='700 '+size*.53+'px system-ui';
+   c.fillText('THE PROFESSIONAL PORTFOLIO OF',w/2,h*.44,w*.9);
+   c.font='900 '+size+'px system-ui';c.fillText('BENJAMIN J. CRUZ',w/2,h*.53,w*.92);
+   c.restore();
+  }
  }
 }
  const sprite=q('#sprite'),d=sprite.getContext('2d');
@@ -733,7 +744,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  guard(0);
  const render=venue(q('canvas'));
  let frame,lastDraw=0;
- const revealStart=cue(88),resumeAt=44;
+ const revealStart=cue(54),resumeAt=cue(57);
  function prepareResume(){
   window.scrollTo({top:0,left:0,behavior:'instant'});
   document.querySelectorAll('#profile .scroll-reveal').forEach(el=>el.classList.add('is-shown'));
@@ -750,7 +761,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    sprite.hidden=seconds>=cue(4);
    guard(Math.min(seconds,cue(4)));
    render(seconds);
-   q('.meter').style.transform='scaleX('+seconds/44+')';
+   q('.meter').style.transform='scaleX('+seconds/resumeAt+')';
    lastDraw=now
   }
   if(!film.paused)frame=requestAnimationFrame(animate)
@@ -759,7 +770,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const music=document.querySelector('#music');
  const label=()=>music.textContent=film.muted||film.paused?'♫ Music off':'♫ Music on';
  function background(){
-  if(film.currentTime<resumeAt)film.currentTime=resumeAt+.15;
+  if(film.currentTime<44.15)film.currentTime=44.15;
   film.play().then(label).catch(label)
  }
  music.onclick=()=>{
@@ -796,7 +807,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   pause.textContent='Pause';mute.focus({preventScroll:true});
  };
  film.onpause=()=>{label();pause.textContent='Resume'};
- film.ontimeupdate=()=>{if(stage.hidden||film.seeking||!stage.classList.contains('running'))return;if(film.currentTime>=resumeAt){close();return}q('.meter').style.transform='scaleX('+film.currentTime/44+')'};
+ film.ontimeupdate=()=>{if(stage.hidden||film.seeking||!stage.classList.contains('running'))return;if(film.currentTime>=resumeAt){close();return}q('.meter').style.transform='scaleX('+film.currentTime/resumeAt+')'};
  film.onended=()=>{if(!stage.hidden)close();film.currentTime=44.15;if(!film.muted)background();else label()};
  film.onerror=fail;
  pause.onclick=()=>film.paused?film.play().catch(e=>{if(e.name!=='AbortError')fail()}):film.pause();
