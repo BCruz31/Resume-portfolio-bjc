@@ -631,7 +631,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
     const [u,v]=project(gp),size=f/gp[2];
     if(u>=-size&&u<=w+size){
      c.save();c.imageSmoothingEnabled=false;
-     c.drawImage(sprite,144,141,288,456,u-size*.57,v-size*1.81,size*1.14,size*1.81);
+     c.drawImage(sprite,0,141,432,456,u-size*1.14,v-size*1.81,size*1.71,size*1.81);
      c.restore();
     }
    }
@@ -731,7 +731,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   if(b)p(white,39,42,54,42,50,46,44,46);else r(42,43,9,1,light);
   r(64,24,9,15,ink);r(66,26,6,10,mid);r(68,27,3,6,ice);r(69,37,2,7,ink);r(56,43,15,2,ink);r(54,42,6,4,navy);r(54,42,4,1,edge);
   d.restore();
-  const fx=24+Math.round(8*b/10-11*Math.sin(b*.314))-Math.round(0*out),fy=76-Math.round(b*6.1);
+  const fx=24+Math.round(14*b/10-5*Math.sin(b*.314)),fy=76-Math.round(b*6.1);
   const elbow=12-Math.round(6*Math.sin(b*.314)),ey=67-Math.round(4.35*b);
   function arm(x,y,u,v,w,color){
    let steps=Math.max(Math.abs(x-u),Math.abs(y-v),1);
@@ -760,7 +760,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   d.save();d.fillStyle='#fff';d.font='900 8px sans-serif';d.textAlign='center';d.textBaseline='middle';d.fillText('SECURITY',49,55,40);d.restore();
   d.restore();
   if(b){
-   let x=11-(10-b)*3,y=185-b*17;
+   let x=24-(10-b)*1.2,y=185-b*17;
    p(ink,x-9,y,x+9,y,x-22,y+96,x-47,y+96);
    p(navy,x-7,y,x+7,y,x-24,y+96,x-45,y+96);
    p(mid,x+3,y,x+7,y,x-24,y+96,x-32,y+96);
