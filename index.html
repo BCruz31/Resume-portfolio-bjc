@@ -808,7 +808,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const render=venue(q('canvas'));
  let frame,lastDraw=0;
  const revealStart=cue(54),resumeAt=cue(57);
- const fadeStart=cue(49),resumeVolume=1;
+ const fadeStart=cue(49),resumeVolume=.35;
  let audioContext,musicGain,fadeScheduled=false;
  function setupGain(){
   if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioContext=new AC();musicGain=audioContext.createGain();musicGain.connect(audioContext.destination);audioContext.createMediaElementSource(film).connect(musicGain);}}
@@ -838,11 +838,11 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   }
   if(!film.paused)frame=requestAnimationFrame(animate)
  }
- const film=q('audio'),enter=q('#enter'),mute=q('#silence'),pause=q('#pause'),skip=q('#bypass');
+ const film=stage.querySelector('audio'),enter=q('#enter'),mute=q('#silence'),pause=q('#pause'),skip=q('#bypass');
  const music=document.querySelector('#music');
  const label=()=>music.textContent=film.muted||film.paused?'♫ Music off':'♫ Music on';
  function background(){
-  setupGain();setMusicLevel(resumeVolume);
+  setupGain();if(film.currentTime<resumeAt)film.currentTime=resumeAt;setMusicLevel(resumeVolume);
   // Continue the same musical passage through the resume transition.
   film.play().then(label).catch(label)
  }
