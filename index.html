@@ -498,7 +498,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  });
  const motionPosters=["ScreenRecording_12-12-2026%2014-00-11_1-converted%202.mp4","ScreenRecording_12-12-2026%2014-01-09_1-converted%202.mp4","ScreenRecording_12-12-2026%2014-05-33_1-converted%202.mp4","backstage.mp4","reel.mp4"].map((src,i)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';v.loop=true;v.src=src;return v});
  function updateMotionPosters(){motionPosters.forEach((v,i)=>{if(v.readyState<2)return;const paper=prints[i*2+1],b=paper.getContext('2d');const scale=Math.max(274/v.videoWidth,327/v.videoHeight),sw=274/scale,sh=327/scale;b.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,13,13,274,327)})}
- stage.querySelector('#enter').addEventListener('click',()=>motionPosters.forEach(v=>v.play().catch(()=>{})));const watchPosters=new MutationObserver(()=>{if(stage.hidden)motionPosters.forEach(v=>v.pause())});watchPosters.observe(stage,{attributes:true,attributeFilter:['hidden']});
+ const introStage=document.getElementById('stage');introStage.querySelector('#enter').addEventListener('click',()=>motionPosters.forEach(v=>v.play().catch(()=>{})));const watchPosters=new MutationObserver(()=>{if(introStage.hidden)motionPosters.forEach(v=>v.pause())});watchPosters.observe(introStage,{attributes:true,attributeFilter:['hidden']});
  function posters(){
   updateMotionPosters();
   for(let i=prints.length-1;i>=0;i--){
