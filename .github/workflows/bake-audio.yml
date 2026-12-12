@@ -12,15 +12,19 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: |
-          ffmpeg -y -i gallery-mix.mp3 -af "volume='if(lt(t,24.434677),1,if(lt(t,28.305645),pow(0.28,(t-24.434677)/3.870968),0.28))':eval=frame" -c:a libmp3lame -q:a 2 gallery-mix-faded.mp3
+          ffmpeg -y -i gallery-mix.mp3 -af "asetpts=PTS-STARTPTS,volume='if(lt(t,24.434677),1,if(lt(t,28.305645),pow(0.10,(t-24.434677)/3.870968),0.10))':eval=frame" -c:a libmp3lame -q:a 2 gallery-mix-faded-v2.mp3
+          for t in 23 25 26 27 28 29; do
+            echo "Audio level at $t seconds"
+            ffmpeg -hide_banner -ss "$t" -i gallery-mix-faded-v2.mp3 -t 0.5 -af volumedetect -f null - 2>&1 | grep mean_volume
+          done
           python - <<'PY'
           from pathlib import Path
           p=Path('index.html')
-          s=p.read_text().replace('src="gallery-mix.mp3"','src="gallery-mix-faded.mp3"').replace('resumeVolume=.28','resumeVolume=1')
+          s=p.read_text().replace('src="gallery-mix-faded.mp3"','src="gallery-mix-faded-v2.mp3"').replace('resumeVolume=.28','resumeVolume=1')
           p.write_text(s)
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add gallery-mix-faded.mp3 index.html
+          git add gallery-mix-faded-v2.mp3 index.html
           git commit -m "Bake final title volume fade into soundtrack"
           git push
