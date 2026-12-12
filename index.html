@@ -760,9 +760,9 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   const wave=Math.max(0,Math.min(1,(time-cue(2))/(beatLength*.45)));
   const settle=Math.max(0,Math.min(1,(time-cue(5))/beatLength));
   const sweep=wave*(1-settle);
-  const fx=admitted?24+38*sweep:24+Math.round(14*b/10-5*Math.sin(b*.314));
+  const fx=admitted?24-38*sweep:24+Math.round(14*b/10-5*Math.sin(b*.314));
   const fy=admitted?86-42*sweep:76-Math.round(b*6.1);
-  const elbow=admitted?14+9*sweep:12-Math.round(6*Math.sin(b*.314));
+  const elbow=admitted?14-13*sweep:12-Math.round(6*Math.sin(b*.314));
   const ey=admitted?68-10*sweep:67-Math.round(4.35*b);
   function arm(x,y,u,v,w,color){
    let steps=Math.max(Math.abs(x-u),Math.abs(y-v),1);
@@ -787,7 +787,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   }
   cuffShape(ink,10);cuffShape('#171717',8);
   if(admitted){
-   d.save();d.translate(fx,fy);d.rotate(-.65*sweep);
+   d.save();d.translate(fx,fy);d.rotate(.65*sweep);
    p(ink,-6,5,-7,-5,-5,-13,-2,-14,0,-7,2,-15,5,-14,5,-7,7,-11,9,-9,8,3,4,8,-3,8);
    p(skin,-4,5,-5,-5,-4,-11,-2,-11,0,-4,3,-12,4,-11,4,-4,7,-8,7,1,3,6,-2,6);
    r(-3,-3,3,6,light);d.restore();
