@@ -779,7 +779,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const render=venue(q('canvas'));
  let frame,lastDraw=0;
  const revealStart=cue(54),resumeAt=cue(57);
- const fadeStart=cue(45),resumeVolume=.28;
+ const fadeStart=cue(49),resumeVolume=.28;
  let audioContext, musicGain;
  function setupGain(){if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{audioContext=new AC();musicGain=audioContext.createGain();audioContext.createMediaElementSource(film).connect(musicGain);musicGain.connect(audioContext.destination);}catch(e){musicGain=null;}}}if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{});}
  function setMusicLevel(level){if(musicGain)musicGain.gain.setTargetAtTime(level,audioContext.currentTime,.08);else film.volume=level;}
