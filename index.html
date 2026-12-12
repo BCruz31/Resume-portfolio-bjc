@@ -726,9 +726,13 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   }
   for(let [width,col] of [[16,ink],[12,skin],[6,light]]){
    let shift=width===6?-2:0;
-   arm(23+shift,55,elbow+shift,ey,width,col);arm(elbow+shift,ey,fx+shift,fy,width,col)
+   arm(elbow+shift,ey,fx+shift,fy,width,col);
+   arm(19+shift,60,elbow+shift,ey,width,col);
   }
-    p(ink,14,48,24,43,34,46,38,56,25,65,12,61,10,54);p('#171717',15,49,24,45,33,47,35,55,24,62,14,59,12,54);p('#292929',15,49,24,45,31,47,22,50,15,55);
+  // Full opaque sleeve covers the upper arm from shoulder to cuff.
+  p(ink,12,55,16,46,24,42,34,43,39,52,35,59,24,65,12,60);
+  p('#171717',14,54,18,47,25,44,33,45,36,52,33,58,24,62,14,58);
+  p('#292929',18,47,25,44,32,45,24,49,16,55);
   hand(fx,fy,false);
   // Final chest lettering above all shirt layers, clear of the hanging pass.
   d.save();d.fillStyle='#fff';d.font='900 8px sans-serif';d.textAlign='center';d.textBaseline='middle';d.fillText('SECURITY',49,55,40);d.restore();
