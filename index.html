@@ -109,44 +109,30 @@ main .scroll-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s
 html.screening{overflow:hidden}
 #stage[hidden],#stage [hidden]{display:none!important}
 #stage{position:fixed;inset:0;z-index:2147483646;overflow:hidden;background:#030507;color:white;text-align:center;font:600 13px system-ui}
-#stage video,#vault,#vault:after,.shutter{position:absolute;inset:0;width:100%;height:100%}
-#stage video{object-fit:contain}
-@media(max-aspect-ratio:9/16){#stage video{object-fit:cover}}
-#vault{perspective:110vmin}
-.shutter{width:50%;transform-origin:left center;background:repeating-linear-gradient(92deg,#fff1 0px,transparent 1px 5px),linear-gradient(110deg,#131c21,#36444d 45%,#13191e);box-shadow:inset 0 0 0 6px #070a0c,inset 0 0 0 9px #43515b,inset 0 0 45px black;border-right:2px solid #ff9846}
-.shutter+.shutter{left:50%;transform-origin:right center;border:0;border-left:2px solid #ff9846;--turn:108deg}
-.shutter:before{content:"";position:absolute;inset:6% 10%;border:2px solid #080b0d;box-shadow:1px 2px #ffffff38,inset 0 0 25px #0009;background:repeating-linear-gradient(90deg,#0002 0 21%,#0007 22%,#fff1 24%,#0002 25%)}
-.shutter:after{content:"";position:absolute;top:43%;right:8%;width:10px;height:14%;background:linear-gradient(90deg,#232b33,#e6e5dd,#4c5559,#16181a);box-shadow:3px 6px 9px black;border-block:10px solid #111}
-.shutter+.shutter:after{left:8%}
-#vault:after{content:"";background:radial-gradient(ellipse at 50% 45%,transparent,#0007 55%,#020406 95%),radial-gradient(ellipse at 50% 0%,#ff7b3245,transparent 60%)}
-#stage .mark{position:absolute;top:15%;width:100%;font:900 clamp(32px,10vmin,86px)/.96 system-ui;letter-spacing:-.06em;text-shadow:0 4px 15px #000}
-#stage .mark small{display:block;letter-spacing:.21em;color:#ffca4a;font:700 clamp(11px,2.9vmin,15px) monospace;margin-bottom:18px}
-#stage .strip{position:absolute;top:51%;width:100%;transform:rotate(-11deg)}
-#stage .strip+.strip{transform:rotate(10deg)}
-#stage .strip span{position:absolute;right:50%;top:-19px;background:#ffc333;color:#100e0b;font:1000 20px/31px system-ui;letter-spacing:.07em;white-space:nowrap;border-block:5px solid;border-image:repeating-linear-gradient(120deg,#14110c 0 9px,#ffc333 9px 18px) 5;clip-path:polygon(0 0,100% 0,99.5% 28%,100% 45%,99.5% 70%,100% 100%,0 100%)}
-#stage .strip span+span{right:auto;left:50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,.5% 70%,0 45%,.5% 28%)}
-#stage button{cursor:pointer;touch-action:manipulation;color:white;font:600 13px system-ui;border-radius:24px;border:1px solid #ffffff50;background:#06090cd9;min-height:44px;padding:0 18px}
-#stage .pass{position:absolute;top:69%;width:100%}
-#stage #enter{background:#ffc339;border:1px solid #ffda85;color:#100e08;border-radius:5px;min-height:52px;padding:0 32px;font:900 16px system-ui;letter-spacing:.09em;box-shadow:0 8px 28px #0009}
-#stage .pass p{font-size:12px;color:#eee;margin:10px 0}
-#stage .controls{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));width:100%;display:flex;justify-content:center;gap:10px}
-#stage #bypass{background:#0008}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.47) blur(2px);transition:filter .8s}
+#stage.running canvas{filter:none}
+#stage button{cursor:pointer;touch-action:manipulation;color:white;font:600 13px system-ui;border-radius:24px;border:1px solid #ffffff50;background:#06090cde;min-height:44px;padding:0 15px}
+#stage #enter{position:absolute;left:50%;transform:translateX(-50%);top:21%;width:min(94vw,51vh);height:80%;border:0;padding:0;background:none;outline-offset:-6px}
+#stage svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 28px #0009)}
+#stage .invite{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:13px 21px;font:900 14px system-ui;letter-spacing:.1em;background:#ffc33e;color:#141619;border-radius:5px;box-shadow:0 5px 18px #0009}
+#stage .mark{position:absolute;top:max(5%,env(safe-area-inset-top));width:100%;font:900 clamp(24px,7vmin,58px)/1.12 system-ui;letter-spacing:-.03em}
+#stage .mark small{display:block;font:700 12px monospace;color:#ffca49;letter-spacing:.17em;margin-bottom:9px}
+#stage .pass p{position:absolute;bottom:12%;width:100%;font-size:12px;text-shadow:0 1px 4px black;pointer-events:none}
+#stage .controls{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));width:100%;display:flex;justify-content:center;gap:8px}
 #stage .meter{position:absolute;bottom:0;height:3px;width:100%;background:#ffc339;transform:scaleX(0);transform-origin:left}
-#stage.running :is(.pass,.mark){display:none}
-#stage.running .strip span{animation:rip .58s ease-in forwards}
-#stage.running .strip span+span{--pull:110vw}
-#stage.running .strip+.strip span{animation-delay:.12s}
-@keyframes rip{30%{transform:translateX(calc(var(--pull,-110vw)*.03)) skewY(4deg)}to{transform:translate(var(--pull,-110vw),14vh) rotate(20deg)}}
-#stage.running .shutter{animation:swing 1.6s .32s forwards}
-@keyframes swing{24%{transform:rotateY(calc(var(--turn,-108deg)*.05))}to{transform:rotateY(var(--turn,-108deg))}}
-#stage.running #vault{animation:walk 1.9s ease-in forwards}
-@keyframes walk{60%{opacity:1}to{transform:scale(1.75);opacity:0;visibility:hidden}}
-#stage.running video{animation:push 2.6s ease-out}
-@keyframes push{from{transform:scale(.82);filter:brightness(1.9)}to{transform:scale(1)}}
-@media(max-height:540px){#stage .mark{top:5%;font-size:30px}#stage .pass{top:61%}#stage .pass p{display:none}#stage .controls{bottom:6px}#stage #enter{min-height:44px}}
-@media(prefers-reduced-motion:reduce){#stage.running #vault,#stage.running .strip{display:none}#stage.running video{animation:none}}
+#stage .smile,#stage.running :is(.stern,.mark,.invite,.pass p){display:none}
+#stage.running .smile{display:block}
+#stage.running #enter{pointer-events:none;animation:step 1.8s both}
+#stage .face,#stage .torso{transform-origin:180px 140px}
+#stage.running .face{animation:nod .68s both}
+#stage.running .torso{animation:lean 1.4s both}
+@keyframes nod{40%{transform:translateY(11px) rotate(6deg)}to{transform:rotate(-7deg)}}
+@keyframes lean{55%{transform:translateX(16px) rotate(6deg)}}
+@keyframes step{32%{transform:translateX(-50%)}53%{transform:translate(-25%,3%) rotate(-3deg)}75%{transform:translate(24%,0) scale(1.1)}to{transform:translate(65vw,4%) scale(1.3);visibility:hidden}}
+@media(max-height:520px){#stage .pass p{display:none}#stage .invite{bottom:29%}#stage .mark{top:2%}}
+@media(prefers-reduced-motion:reduce){#stage.running #enter{display:none}}
 @media print{#stage{display:none}}
-</style></head><body><header><nav><strong style="text-align:center;display:block;line-height:1.4">The portfolio of<br>Benjamin J Cruz</strong><div><a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a><a href="#digital">Technology</a></div></nav></header><main><section id="profile"><div class="hero"><div><div class="eyebrow">AV operations / staffing / live events</div><h1>Benjamin J. Cruz</h1><p>Audiovisual Operations • Technical Production • Workforce Management</p><a class="btn" href="#experience">Explore experience ↓</a> <a class="btn" href="mailto:BenjaminJCruz5@gmail.com">Contact</a></div><img alt="Illustrative LED wall and laptop production setup" src="asset-02.jpg"/></div><div class="profile-editorial"><figure class="feature-photo"><img src="asset-07.jpg" alt="Benjamin J. Cruz with Skeery Jones"></figure><div class="profile-copy"><div class="eyebrow">Professional profile</div><div class="stats"><div class="panel"><strong>18+ years</strong><small>Industry experience</small></div><div class="panel"><strong>Tri-State</strong><small>NYC · NJ · CT &amp; surrounding markets</small></div><div class="panel"><strong>Travel ready</strong><small>Nationwide travel available. Airfare and lodging covered separately from compensation.</small></div></div><p>Audiovisual operations and staffing professional combining business operations and workforce deployment with hands-on audio, video, lighting and staging expertise. Experienced in recruiting freelance technicians, preparing equipment, coordinating client requirements and supporting reliable event execution.</p></div></div></section><section class="reveal" id="experience"><div class="eyebrow">01 / career</div><h2>Professional experience</h2><figure class="feature-photo career-photo"><img src="asset-03.jpg" alt="Instagram branded display"></figure><div class="layout"><div><input checked="" class="filter-radio" id="current" name="career" type="radio"/><input class="filter-radio" id="past" name="career" type="radio"/><div class="tabs"><label for="current">Current</label><label for="past">Previous</label></div><details data-group="current"><summary><strong>Future Productions</strong><small>2026–Present*</small></summary><h3>Production labor &amp; technical support</h3><ul><li>Support live event production assignments through All City Production.</li><li>Provide technical labor for event execution.</li></ul></details><details data-group="current"><summary><strong>Roundtable Labor</strong><small>2026–Present*</small></summary><h3>Production labor &amp; contractor coordination</h3><ul><li>Coordinate contractor assignments through All City Production.</li><li>Support production labor requirements.</li></ul></details><details data-group="current"><summary><strong>All City Production LLC</strong><small>2024–Present</small></summary><h3>Owner / Staffing &amp; Production Coordinator</h3><ul><li>Recruit and deploy freelance AV, lighting, rigging and staging personnel.</li><li>Coordinate crew bookings, rates and scopes of work.</li><li>Manage client communications and labor invoicing.</li></ul></details><details data-group="current"><summary><strong>Technical Arts Group LLC</strong><small>2021–Present</small></summary><h3>Stagehand / AV &amp; Rigging Technician</h3><ul><li>Support event load-ins, show operations and load-outs.</li><li>Provide audiovisual and rigging technical support.</li></ul></details><details data-group="past"><summary><strong>Gap Inc.</strong><small>Oct 27–31, 2025</small></summary><h3>Production Coordinator</h3><ul><li>Completed a five-day production coordination assignment, October 27–31, 2025.</li></ul></details><details data-group="past"><summary><strong>ShowPhaze</strong><small>2021–2025</small></summary><h3>Crew Lead / Staffing Coordinator</h3><ul><li>Recruit freelance production personnel.</li><li>Coordinate crew assignments, availability and scheduling.</li></ul></details><details data-group="past"><summary><strong>508 Operations</strong><small>2009–2020</small></summary><h3>Production Technician / Laborer</h3><ul><li>Support production labor and technical event operations.</li></ul></details><details data-group="past"><summary><strong>Wireless Sound</strong><small>2008–2020</small></summary><h3>Audio Production Technician / Driver</h3><ul><li>Support audio production and equipment transportation.</li></ul></details><p><small>* Start years and ongoing status pending confirmation.</small></p></div><aside class="tools"><div class="panel"><div class="eyebrow">Workforce management</div><ul><li>Workforce planning and technician recruitment</li><li>Crew scheduling and training</li><li>Client relations and labor billing</li></ul></div><div class="panel"><div class="eyebrow">Technical operations</div><ul><li>AV operations and technical troubleshooting</li><li>Warehouse and inventory management</li><li>Equipment logistics</li></ul></div><div class="panel"><div class="eyebrow">Production systems</div><ul><li>Audio mixers, video switchers and projectors</li><li>LED walls, NovaLCT and Resolume</li><li>BrightSign and LightJockey</li><li>Rigging and staging</li><li>Forklift and scissor lift operation</li></ul></div></aside></div></section><section id="digital"><div class="eyebrow">02 / digital technology</div><h2>Computing, AI &amp; application development</h2><figure class="feature-photo tech-photo"><img src="asset-14.jpg" alt="LED wall mapping"></figure><div class="layout"><div class="panel"><h3>Computer systems &amp; artificial intelligence</h3><ul><li>Extensive computer knowledge, software operation and technical troubleshooting.</li><li>Operate AI tools for research, workflow automation, problem solving and software development.</li><li>Integrate AI-assisted workflows into business and production operations.</li></ul></div><div class="panel"><h3>Programming &amp; custom applications</h3><ul><li>Programming in Python, C++ and other languages.</li><li>Develop custom applications tailored to company requirements, including staffing, scheduling, inventory and operational workflows.</li><li>Translate business needs into software requirements and practical digital tools.</li></ul></div></div></section><section class="reveal" id="portfolio"><div class="eyebrow">02 / selected projects</div><h2>Production portfolio</h2> <p>Choose Photos or Videos. Videos play silently when visible, where supported.</p><input checked="" class="filter-radio" id="photos" name="media" type="radio"/><input class="filter-radio" id="videos" name="media" type="radio"/><div class="tabs"><label for="photos">Photos</label><label for="videos">Videos</label></div><div class="gallery"><article class="tile" data-media="photo"><img alt="Instagram" src="asset-03.jpg"/><div><strong>Instagram</strong><p>Branded display environment</p></div></article><article class="tile" data-media="photo"><img alt="Runway 7" src="asset-04.jpg"/><div><strong>Runway 7</strong><p>Fashion &amp; entertainment</p></div></article><article class="tile" data-media="photo"><img alt="Corporate AV" src="asset-05.jpg"/><div><strong>Corporate AV</strong><p>Ballroom projection, staging and uplighting</p></div></article><article class="tile" data-media="photo"><img alt="Google / Sesame Street" src="asset-06.jpg"/><div><strong>Google / Sesame Street</strong><p>Experiential scenic environment</p></div></article><article class="tile" data-media="photo"><img alt="Event photograph with radio personality" src="asset-07.jpg"/><div><strong>Skeery Jones</strong><p>Benjamin J. Cruz with Skeery Jones — Z100 radio personality and executive producer of Elvis Duran and the Morning Show.</p></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-08.jpg" preload="metadata" src="asset-09.mp4" webkit-playsinline=""></video><div><strong>Corporate audiovisual</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-10.jpg" preload="metadata" src="asset-11.mp4" webkit-playsinline=""></video><div><strong>Video DJ booth &amp; video floors</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-12.jpg" preload="metadata" src="asset-13.mp4" webkit-playsinline=""></video><div><strong>Scissor lift operation</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-14.jpg" preload="metadata" src="asset-15.mp4" webkit-playsinline=""></video><div><strong>LED wall mapping</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-16.jpg" preload="metadata" src="asset-17.mp4" webkit-playsinline=""></video><div><strong>Additional production footage 01</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-18.jpg" preload="metadata" src="asset-19.mp4" webkit-playsinline=""></video><div><strong>Additional production footage 02</strong></div></article></div><p><small>Project-specific responsibilities to be confirmed.</small></p></section><section class="reveal" id="contact"><div class="eyebrow">03 / connect</div><h2>Contact &amp; education</h2><div class="layout"><div class="panel">Queens, NY<br/><a href="tel:+15168792786">(516) 879-2786</a><br/><a href="mailto:BenjaminJCruz5@gmail.com">BenjaminJCruz5@gmail.com</a><br/><a href="https://linkedin.com/in/cruzbenjamin">LinkedIn</a></div><div class="panel">LaGuardia Community College — Computer Science, associate-level studies (2009–2011)<p>YWCA of Queens / LaGuardia Community College — GED Bridge Program (2008)</p></div></div></section><footer>Benjamin J. Cruz / Professional portfolio <a class="btn" href="#opening-replay" id="replay">Replay opening</a></footer></main><script id="phone-folds">
+</style></head><body><header><nav><strong style="text-align:center;display:block;line-height:1.4">The portfolio of<br>Benjamin J Cruz</strong><div><a href="#profile">Profile</a><a href="#experience">Experience</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a><a href="#digital">Technology</a></div></nav></header><main><section id="profile"><div class="hero"><div><div class="eyebrow">AV operations / staffing / live events</div><h1>Benjamin J. Cruz</h1><p>Audiovisual Operations • Technical Production • Workforce Management</p><a class="btn" href="#experience">Explore experience ↓</a> <a class="btn" href="mailto:BenjaminJCruz5@gmail.com">Contact</a></div><img alt="Illustrative LED wall and laptop production setup" src="asset-02.jpg"/></div><div class="profile-editorial"><figure class="feature-photo"><img src="asset-07.jpg" alt="Benjamin J. Cruz with Skeery Jones"></figure><div class="profile-copy"><div class="eyebrow">Professional profile</div><div class="stats"><div class="panel"><strong>18+ years</strong><small>Industry experience</small></div><div class="panel"><strong>Tri-State</strong><small>NYC · NJ · CT &amp; surrounding markets</small></div><div class="panel"><strong>Travel ready</strong><small>Nationwide travel available. Airfare and lodging covered separately from compensation.</small></div></div><p>Audiovisual operations and staffing professional combining business operations and workforce deployment with hands-on audio, video, lighting and staging expertise. Experienced in recruiting freelance technicians, preparing equipment, coordinating client requirements and supporting reliable event execution.</p></div></div></section><section class="reveal" id="experience"><div class="eyebrow">01 / career</div><h2>Professional experience</h2><figure class="feature-photo career-photo"><img src="asset-03.jpg" alt="Instagram branded display"></figure><div class="layout"><div><input checked="" class="filter-radio" id="current" name="career" type="radio"/><input class="filter-radio" id="past" name="career" type="radio"/><div class="tabs"><label for="current">Current</label><label for="past">Previous</label></div><details data-group="current"><summary><strong>Future Productions</strong><small>2026–Present*</small></summary><h3>Production labor &amp; technical support</h3><ul><li>Support live event production assignments through All City Production.</li><li>Provide technical labor for event execution.</li></ul></details><details data-group="current"><summary><strong>Roundtable Labor</strong><small>2026–Present*</small></summary><h3>Production labor &amp; contractor coordination</h3><ul><li>Coordinate contractor assignments through All City Production.</li><li>Support production labor requirements.</li></ul></details><details data-group="current"><summary><strong>All City Production LLC</strong><small>2024–Present</small></summary><h3>Owner / Staffing &amp; Production Coordinator</h3><ul><li>Recruit and deploy freelance AV, lighting, rigging and staging personnel.</li><li>Coordinate crew bookings, rates and scopes of work.</li><li>Manage client communications and labor invoicing.</li></ul></details><details data-group="current"><summary><strong>Technical Arts Group LLC</strong><small>2021–Present</small></summary><h3>Stagehand / AV &amp; Rigging Technician</h3><ul><li>Support event load-ins, show operations and load-outs.</li><li>Provide audiovisual and rigging technical support.</li></ul></details><details data-group="past"><summary><strong>Gap Inc.</strong><small>Oct 27–31, 2025</small></summary><h3>Production Coordinator</h3><ul><li>Completed a five-day production coordination assignment, October 27–31, 2025.</li></ul></details><details data-group="past"><summary><strong>ShowPhaze</strong><small>2021–2025</small></summary><h3>Crew Lead / Staffing Coordinator</h3><ul><li>Recruit freelance production personnel.</li><li>Coordinate crew assignments, availability and scheduling.</li></ul></details><details data-group="past"><summary><strong>508 Operations</strong><small>2009–2020</small></summary><h3>Production Technician / Laborer</h3><ul><li>Support production labor and technical event operations.</li></ul></details><details data-group="past"><summary><strong>Wireless Sound</strong><small>2008–2020</small></summary><h3>Audio Production Technician / Driver</h3><ul><li>Support audio production and equipment transportation.</li></ul></details><p><small>* Start years and ongoing status pending confirmation.</small></p></div><aside class="tools"><div class="panel"><div class="eyebrow">Workforce management</div><ul><li>Workforce planning and technician recruitment</li><li>Crew scheduling and training</li><li>Client relations and labor billing</li></ul></div><div class="panel"><div class="eyebrow">Technical operations</div><ul><li>AV operations and technical troubleshooting</li><li>Warehouse and inventory management</li><li>Equipment logistics</li></ul></div><div class="panel"><div class="eyebrow">Production systems</div><ul><li>Audio mixers, video switchers and projectors</li><li>LED walls, NovaLCT and Resolume</li><li>BrightSign and LightJockey</li><li>Rigging and staging</li><li>Forklift and scissor lift operation</li></ul></div></aside></div></section><section id="digital"><div class="eyebrow">02 / digital technology</div><h2>Computing, AI &amp; application development</h2><figure class="feature-photo tech-photo"><img src="asset-14.jpg" alt="LED wall mapping"></figure><div class="layout"><div class="panel"><h3>Computer systems &amp; artificial intelligence</h3><ul><li>Extensive computer knowledge, software operation and technical troubleshooting.</li><li>Operate AI tools for research, workflow automation, problem solving and software development.</li><li>Integrate AI-assisted workflows into business and production operations.</li></ul></div><div class="panel"><h3>Programming &amp; custom applications</h3><ul><li>Programming in Python, C++ and other languages.</li><li>Develop custom applications tailored to company requirements, including staffing, scheduling, inventory and operational workflows.</li><li>Translate business needs into software requirements and practical digital tools.</li></ul></div></div></section><section class="reveal" id="portfolio"><div class="eyebrow">02 / selected projects</div><h2>Production portfolio</h2> <p>Choose Photos or Videos. Videos play silently when visible, where supported.</p><input checked="" class="filter-radio" id="photos" name="media" type="radio"/><input class="filter-radio" id="videos" name="media" type="radio"/><div class="tabs"><label for="photos">Photos</label><label for="videos">Videos</label></div><div class="gallery"><article class="tile" data-media="photo"><img alt="Instagram" src="asset-03.jpg"/><div><strong>Instagram</strong><p>Branded display environment</p></div></article><article class="tile" data-media="photo"><img alt="Runway 7" src="asset-04.jpg"/><div><strong>Runway 7</strong><p>Fashion &amp; entertainment</p></div></article><article class="tile" data-media="photo"><img alt="Corporate AV" src="asset-05.jpg"/><div><strong>Corporate AV</strong><p>Ballroom projection, staging and uplighting</p></div></article><article class="tile" data-media="photo"><img alt="Google / Sesame Street" src="asset-06.jpg"/><div><strong>Google / Sesame Street</strong><p>Experiential scenic environment</p></div></article><article class="tile" data-media="photo"><img alt="Event photograph with radio personality" src="asset-07.jpg"/><div><strong>Skeery Jones</strong><p>Benjamin J. Cruz with Skeery Jones — Z100 radio personality and executive producer of Elvis Duran and the Morning Show.</p></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-08.jpg" preload="metadata" src="asset-09.mp4" webkit-playsinline=""></video><div><strong>Corporate audiovisual</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-10.jpg" preload="metadata" src="asset-11.mp4" webkit-playsinline=""></video><div><strong>Video DJ booth &amp; video floors</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-12.jpg" preload="metadata" src="asset-13.mp4" webkit-playsinline=""></video><div><strong>Scissor lift operation</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-14.jpg" preload="metadata" src="asset-15.mp4" webkit-playsinline=""></video><div><strong>LED wall mapping</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-16.jpg" preload="metadata" src="asset-17.mp4" webkit-playsinline=""></video><div><strong>Additional production footage 01</strong></div></article><article class="tile" data-media="video"><video autoplay="" controls="" loop="" muted="" playsinline="" poster="asset-18.jpg" preload="metadata" src="asset-19.mp4" webkit-playsinline=""></video><div><strong>Additional production footage 02</strong></div></article></div><p><small>Project-specific responsibilities to be confirmed.</small></p></section><section class="reveal" id="contact"><div class="eyebrow">03 / connect</div><h2>Contact &amp; education</h2><div class="layout"><div class="panel">Queens, NY<br/><a href="tel:+15168792786">(516) 879-2786</a><br/><a href="mailto:BenjaminJCruz5@gmail.com">BenjaminJCruz5@gmail.com</a><br/><a href="https://linkedin.com/in/cruzbenjamin">LinkedIn</a></div><div class="panel">LaGuardia Community College — Computer Science, associate-level studies (2009–2011)<p>YWCA of Queens / LaGuardia Community College — GED Bridge Program (2008)</p></div></div></section><footer>Benjamin J. Cruz / Professional portfolio <a class="btn" href="#opening-replay" id="replay">Replay opening</a><small style="display:block;margin-top:8px">Music · Limitless by Soundridemusic</small></footer></main><script id="phone-folds">
 (()=>{
  const mobile=matchMedia('(max-width:700px)');
  const sections=Array.from(document.querySelectorAll('.tools .panel,#digital .panel'),panel=>{
@@ -166,26 +152,213 @@ html.screening{overflow:hidden}
  mobile.addEventListener('change',update);
 })();
 </script><dialog><button id="close">Close ×</button><img alt="Expanded project photograph"/></dialog><script>const vs=document.querySelectorAll('.gallery video');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.5});vs.forEach(v=>io.observe(v));}</script><div id="stage" hidden role="dialog" aria-modal="true" aria-label="Benjamin J. Cruz showreel">
-<video playsinline webkit-playsinline preload="metadata" src="backstage.mp4" poster="asset-08.jpg" aria-label="Crew leadership, LED wall mapping and live event production"></video>
-<div id="vault"><div class="shutter"></div><div class="shutter"></div></div>
-<div class="mark"><small>BACKSTAGE ACCESS</small>BENJAMIN<br>J. CRUZ</div>
-<div class="strip" aria-hidden="true"><span>　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　</span><span>　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　</span></div><div class="strip" aria-hidden="true"><span>　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　</span><span>　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　CAUTION　</span></div>
-<div class="pass"><button id="enter">ENTER　▶︎</button><p role="status">Play with sound · 26 seconds</p></div>
-<div class="controls"><button hidden id="silence">Mute</button><button hidden id="pause">Pause</button><button id="bypass">Skip to résumé</button></div>
+<audio preload="metadata" src="limitless.mp3"></audio><canvas aria-label="Walk from backstage to the front-of-house console"></canvas><div class="mark"><small>BENJAMIN J. CRUZ</small>BACKSTAGE ACCESS</div><div class="pass"><button id="enter" aria-label="Tap security to enter backstage with sound">
+<svg viewBox="0 0 360 580" aria-hidden="true">
+<defs>
+<linearGradient id="shirt"><stop stop-color="#6393a9"/><stop offset=".06" stop-color="#203143"/><stop offset=".55" stop-color="#111923"/><stop offset=".94" stop-color="#060b13"/><stop offset="1" stop-color="#ea6042"/></linearGradient>
+<linearGradient id="skin"><stop stop-color="#f1b478"/><stop offset=".28" stop-color="#bb7046"/><stop offset=".82" stop-color="#793725"/><stop offset="1" stop-color="#f67947"/></linearGradient>
+<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#5a8cac"/><stop offset=".42" stop-color="#142236"/><stop offset="1" stop-color="#020508"/></linearGradient>
+</defs>
+<g stroke="#080d14" stroke-width="4" stroke-linejoin="round">
+<path id="leg" fill="url(#shirt)" d="M93 345L184 357L171 441L145 603H37L65 471Z"/>
+<use href="#leg" transform="translate(360 0) scale(-1 1)"/>
+<g class="torso">
+<path fill="url(#shirt)" d="M137 125L78 149Q30 159 26 215L18 254L69 274L91 373H269L291 274L342 254L334 215Q330 159 282 149L223 125Z"/>
+<path fill="#080e19" d="M88 354H272V389H88Z"/><rect fill="#677581" x="154" y="356" width="52" height="30" rx="5"/><path d="M165 370H195"/>
+<path fill="url(#skin)" d="M141 90L134 137Q180 195 226 137L219 90Z"/>
+<path fill="#101722" d="M132 119L180 173L141 159L108 137ZM228 119L180 173L219 159L252 137Z"/>
+<g class="face">
+<path fill="url(#skin)" d="M126 62Q124 10 180 8Q236 10 234 62Q252 51 242 86L231 93L224 122L200 142L160 142L136 122L129 93L118 86Q108 51 126 62Z"/>
+<path fill="#211a1a" d="M127 76L147 103L165 95H195L214 103L233 76L225 123L201 146H159L135 123Z"/>
+<path stroke="#683123" stroke-width="3" fill="#cf8450" d="M178 66L167 90L184 94L193 89"/>
+<path class="stern" fill="none" stroke="#cc8968" stroke-linecap="round" d="M162 119Q180 110 198 119"/>
+<path class="smile" fill="white" stroke-width="2" d="M154 108Q180 116 206 108Q180 141 154 108"/>
+<g class="shades" fill="url(#glass)">
+<path d="M123 56L175 63Q174 86 151 85Q128 84 123 56ZM237 56L185 63Q186 86 209 85Q232 84 237 56Z"/>
+<path d="M173 65H187M138 62L146 72M200 66L207 73" stroke="#91bad1" stroke-width="2"/>
+</g>
+<path fill="#2d3c49" d="M232 60Q250 53 246 82L241 95H231Z"/>
+<path fill="none" d="M240 91Q242 124 204 125"/><rect x="196" y="121" width="13" height="7" rx="3"/>
+</g>
+<text x="180" y="220" style="font:900 32px system-ui;letter-spacing:1px" fill="#faf5e9" stroke="none" text-anchor="middle">SECURITY</text>
+<path fill="#101823" d="M39 197L64 204L59 230L46 238L35 226Z" stroke="#ecae42" stroke-width="2"/>
+<path fill="url(#skin)" d="M30 247L75 260L91 292L238 252Q277 240 285 261L253 288L106 349Q43 370 24 318Z"/>
+<path fill="url(#skin)" d="M330 247L285 260L269 295L125 264L92 242L62 248L54 264L68 284L103 294L254 349Q317 370 336 318Z"/>
+<path stroke="#693222" stroke-width="3" d="M60 255L89 254M59 265L84 265M65 276L86 276"/>
+<path stroke="#111820" stroke-width="18" d="M136 267L119 301"/>
+<circle cx="128" cy="282" r="14" fill="#344b5e" stroke="#101825"/>
+<path d="M129 274L128 283L134 285" stroke="white" stroke-width="2"/>
+</g></g></svg>
+<span class="invite">TAP TO ENTER <b>→</b></span></button><p role="status">Tap the guard · Sound on · 26 sec</p></div><div class="controls"><button hidden id="silence">Mute</button><button hidden id="pause">Pause</button><button id="bypass">Skip to résumé</button></div>
 <div class="meter"></div></div>
 <script>
 (()=>{
  const stage=document.querySelector('#stage'), q=s=>stage.querySelector(s);
- const film=q('video'),enter=q('#enter'),mute=q('#silence'),pause=q('#pause'),skip=q('#bypass');
+ function venue(canvas){
+ const c=canvas.getContext('2d',{alpha:false}),pi=Math.PI;
+ let w,h,f,X,Y,Z,co,si,cy,t;
+ const mix=(a,b,u)=>a+(b-a)*u;
+ function ease(a,b){let u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)}
+ function point(x,y,z){
+  x-=X;z-=Z;
+  return [x*co-z*si,Y-y,z*co+x*si]
+ }
+ function project(p){return [w/2+p[0]*f/p[2],cy+p[1]*f/p[2]]}
+ function poly(color,...pts){
+  const a=pts.map(p=>point(...p));let b=[];
+  for(let j=0;j<a.length;j++){
+   let p=a[j],q=a[(j+1)%a.length];
+   if(p[2]>=.12)b.push(p);
+   if((p[2]>=.12)!=(q[2]>=.12)){
+    let u=(.12-p[2])/(q[2]-p[2]);b.push([mix(p[0],q[0],u),mix(p[1],q[1],u),.12])
+   }
+  }
+  if(b.length<3)return;
+  c.fillStyle=color;c.beginPath();for(let p of b)c.lineTo(...project(p));c.closePath();c.fill()
+ }
+ function wall(x,y,z,a,b,color){poly(color,[x,y,z],[a,y,z],[a,b,z],[x,b,z])}
+ function floor(x,y,z,a,b,color){poly(color,[x,y,z],[a,y,z],[a,y,b],[x,y,b])}
+ function side(x,y,z,a,b,color){poly(color,[x,y,z],[x,a,z],[x,a,b],[x,y,b])}
+ function line(p,q,width,color){
+  p=point(...p);q=point(...q);if(Math.min(p[2],q[2])<.12)return;
+  c.strokeStyle=color;c.lineWidth=Math.max(.6,width*f*2/(p[2]+q[2]));c.beginPath();c.moveTo(...project(p));c.lineTo(...project(q));c.stroke()
+ }
+ function glow(x,y,z,r,color){
+  let p=point(x,y,z);if(p[2]<.25)return;
+  let [u,v]=project(p),s=Math.min(2*h,f*r/p[2]);if(u+s<0||u-s>w)return;
+  let g=c.createRadialGradient(u,v,0,u,v,s);g.addColorStop(0,'#ffffff');g.addColorStop(.08,color);g.addColorStop(.32,color+'55');g.addColorStop(1,color+'00');c.fillStyle=g;c.fillRect(u-s,v-s,2*s,2*s)
+ }
+ function sign(x,y,z,width,height,tag,text,color){
+  let p=point(x,y,z);if(p[2]<.6)return;
+  let [u,v]=project(p),a=width*f/p[2],b=height*f/p[2];
+  if(tag.startsWith('01')||tag.startsWith('03')||tag.startsWith('04')){let scale=Math.min(1,w*.87/a);a*=scale;b*=scale;u=Math.max(a/2+3,Math.min(w-a/2-3,u));v-=h*(tag.startsWith('01')?ease(4.5,6.1):tag.startsWith('03')?ease(11.6,13.6):ease(16,18.4))}c.save();c.translate(u,v);c.scale(co,1);c.fillStyle='#000712';c.fillRect(-a/2,-b/2,a,b);
+  c.strokeStyle=color;c.lineWidth=Math.max(1,a*.005);c.strokeRect(-a/2,-b/2,a,b);
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.font='bold '+b*.18+'px monospace';c.fillText(tag,0,-b*.23,a*.9);
+  c.fillStyle='white';c.font='900 '+b*.38+'px system-ui';c.fillText(text,0,b*.1,a*.89);
+  c.fillStyle='#04091b44';for(let i=-b/2;i<b/2;i+=Math.max(3,b/65))c.fillRect(-a/2,i,a,1);
+  c.restore()
+ }
+ const blue='#32d9ff',pink='#fc3d97',amber='#ffb838';
+ function stage(){
+  wall(-23,0,43,23,17,'#090b21');
+  floor(-23,0,14,23,44,'#101127');
+  for(let i=-22;i<=22;i+=2)floor(i,0,16,i+.05,43,'#253049');
+  for(let i=-2;i<=2;i++){
+   let z=31+4*i;
+   for(let y of [10,10.45])line([-18,y,z],[18,y,z],.095,'#465170');
+   for(let j=-16;j<16;j++)line([j,10,z],[j+.5,10.45,z],.06,'#687493')
+  }
+  const beat=.5+.5*Math.cos((t-.25)*7.92);
+  for(let i=-10;i<=10;i++){
+   let x=i*.86,top=6+1.7*Math.sin(t*2+i*.6),col=i%2?blue:pink;
+   wall(x-.37,1,40,x+.37,top,'#24155b');
+   for(let j=0;j<12;j++)wall(x-.37,1+j*(top-1)/12,40,x+.37,1.07+j*(top-1)/12,col)
+  }
+  for(let i=-4;i<=4;i++){
+   let x=i*2.2,ex=x+Math.sin(t*1.24+i)*8,col=i%2?blue:pink;
+   c.globalCompositeOperation='lighter';
+   poly(col+'23',[x-.07,10,37],[x+.07,10,37],[ex+1.3,0,25],[ex-1.3,0,25]);
+   glow(x,10,37,.75+.6*beat,col);c.globalCompositeOperation='source-over'
+  }
+  wall(-10,0,37,10,1.6,'#050611');wall(-10,1.44,37,10,1.55,blue);
+  sign(0,5.1,38,10.6,4.1,t<21?'B J C   /   LIVE':'18+ YEARS  •  LIVE EVENTS',t<21?'SHOWTIME':'BENJAMIN J. CRUZ',t<21?blue:amber);
+  for(let i of [-1,1]){
+   for(let j=0;j<6;j++)wall(i*5.7,8-j*.64,36,i*6.6,7.42-j*.64,'#020409');
+   for(let j=0;j<6;j++)glow(i*(1.3+j*1.45),1.7,36,.48+beat*.38,amber)
+  }
+  for(let k=0;k<16;k++){
+   let z=34-k*.82;
+   for(let i=-20;i<=20;i++){
+    let id=i*48+k*73,x=i*.56+.15*Math.sin(id),y=1.54+.16*Math.sin(id*8)+.08*Math.sin(t*4+id);
+    let p=point(x,y,z);if(p[2]<.5)continue;let [u,v]=project(p),r=.145*f/p[2];if(u<-r||u>w+r)continue;
+    c.fillStyle=k%3?'#0b0a19':'#14112a';c.beginPath();c.ellipse(u,v,r,r*1.23,0,0,pi*2);c.fill();
+    c.fillRect(u-r*1.52,v+r,r*3.1,r*6);
+    if(id%6===0){line([x,y-.34,z],[x+.26*Math.sin(id+t),y+.44,z],.085,'#0a0a17');c.fillStyle=id%4?pink:blue;c.fillRect(u-r,v-r*1.32,1.7*r,.23*r)}
+   }
+  }
+  if(Z<19.6){
+   for(let j=0;j<2;j++){
+    let x=j?1.05:-1.05;
+    wall(x-.61,1.06,20.2,x+.61,1.86,'#02060b');
+    for(let i=0;i<23;i++){let a=x-.54+i*.047;wall(a,1.16,20.2,a+.032,1.25+.46*Math.abs(Math.sin(i*42+t*3)),j?pink:blue)}
+   }
+   floor(-3,1,18,3,20.5,'#202d40');
+   for(let i=-21;i<=21;i++){
+    let x=i*.135;
+    floor(x-.055,1,18.2,x+.055,20.25,'#0c1320');
+    for(let j=0;j<6;j++)floor(x-.04,1,19.2+j*.15,x+.04,19.27+j*.15,j===1?amber:i%5?blue:pink);
+    floor(x-.008,1,18.35,x+.008,19.1,'#9aabc4');
+    let a=18.72+.28*Math.sin(i*12+t*.5);floor(x-.05,1,a,x+.05,a+.11,'#f4fcff')
+   }
+   wall(-3,0,18,3,1,'#070c15');wall(-3,.95,18,3,1,blue)
+  }
+ }
+ return function render(seconds){
+  t=seconds;
+  const ratio=Math.min(1.6,1100/Math.max(innerHeight,innerWidth));
+  w=Math.round(canvas.clientWidth*ratio);h=Math.round(canvas.clientHeight*ratio);
+  if(!w||!h)return;
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  let step=1-ease(16,19);
+  X=-4+4*ease(7,14)+.034*Math.sin(t*4)*step;
+  Z=.8+8*ease(.9,9.5)+5*ease(7,15)+2.46*ease(14,21);
+  Y=1.62+.025*Math.cos(t*8)*step+1.48*ease(12,19);
+  let angle=.65*Math.sin(pi*ease(6.7,14.3));si=Math.sin(angle);co=Math.cos(angle);
+  cy=h*(.53+.08*ease(1,3)-.09*ease(10,13)-.18*ease(14,19)+.09*ease(19,23));
+  f=Math.min(w*.99,h*.87);
+  if(w<h)f=mix(f,w*1.38,ease(12,17));
+  c.fillStyle='#050712';c.fillRect(0,0,w,h);
+  if(t>6)stage();
+  floor(-15,0,-1,15,18,'#111927');
+  for(let j=0;j<18;j++)floor(-10,0,j,10,j+.022,'#2c3541');
+  for(let x of [-5.2,-2.8])floor(x,0,0,x+.04,9,amber);
+  for(let x of [-1.7,1.7])floor(x,0,12,x+.045,18,blue);
+  if(t>9.8&&Z<15){
+   for(let x of [-1,1]){
+    line([x*1.65,3.75,19],[x*1.65,10,19],.035,'#777c89');
+    line([x*1.45,3.05,15],[x*1.45,10,15],.03,'#777c89')
+   }
+  }
+  if(t>12.5&&t<18.4)sign(0,3.94,19,4,1.03,'04   /   SOUND','LIVE AUDIO',amber);
+  if(t>9.8&&t<13.7)sign(0,3.2,15,3.2,.95,'03   /   SHOW CONTROL','FRONT OF HOUSE',blue);
+  if(Z<13.1){
+   wall(-15,0,13,-1.9,12,'#151d2d');
+   wall(-2.03,0,13,-1.9,6,pink);
+   sign(-3.66,2.18,12.96,3,.96,'02   /   PRODUCTION','LED WALLS  →',pink);
+   for(let x of [-5.6,-2.4]){
+    const col=x<-4?blue:pink;
+    side(x,0,-1,5,9,'#151b26');
+    for(let z=9;z>=0;z-=1.5){
+     side(x,0,z,4.5,z-.075,'#030711');
+     side(x,.12,z,3.9,z-.027,col);
+     side(x,.2,z-.1,.24,z-1.5,col);
+     glow(x,3.6,z,.62,col)
+    }
+   }
+   floor(-5.6,4,-1,-2.4,9,'#0a0c12');
+   for(let j=1;j<=9;j+=2)floor(-5,3.99,j,-3,j+.09,'#dafaff');
+   for(let j of [8,4]){
+    wall(-5.55,0,j,-4.95,1.28,'#0a1018');
+    for(let y of [.05,.65,1.24])wall(-5.55,y,j,-4.95,y+.03,'#98a9af');
+    for(let x of [-5.5,-5.05])wall(x,.51,j,x+.055,.77,'#a6afba')
+   }
+   for(let x of [-5.11,-2.89])line([x,3.16,7],[x,4,7],.027,'#8494a1');
+   if(t<6.2)sign(-4,2.84,7,2.55,.84,'01  /  BACKSTAGE','CREW LEADERSHIP',amber)
+  }
+  let v=c.createRadialGradient(w/2,h*.47,w*.18,w/2,h*.47,Math.max(w,h)*.77);v.addColorStop(0,'#00000000');v.addColorStop(1,'#01040bcc');c.fillStyle=v;c.fillRect(0,0,w,h)
+ }
+}
+ const render=venue(q('canvas'));let frame,lastDraw=0;function animate(now){if(now-lastDraw>31){render(film.currentTime);lastDraw=now}if(!film.paused)frame=requestAnimationFrame(animate)}
+ const film=q('audio'),enter=q('#enter'),mute=q('#silence'),pause=q('#pause'),skip=q('#bypass');
  let replay=false;
  function show(){
   document.documentElement.classList.add('screening');
   document.querySelectorAll('header,main').forEach(el=>el.inert=true);
-  stage.hidden=false;enter.focus({preventScroll:true});
+  stage.hidden=false;render(0);enter.focus({preventScroll:true});
  }
  function close(){
   if(stage.hidden)return;
-  stage.hidden=true;film.pause();stage.classList.remove('running');
+  stage.hidden=true;cancelAnimationFrame(frame);film.pause();stage.classList.remove('running');
   mute.hidden=pause.hidden=true;
   document.documentElement.classList.remove('screening');
   document.querySelectorAll('header,main').forEach(el=>el.inert=false);
@@ -195,7 +368,7 @@ html.screening{overflow:hidden}
  function fail(){
   if(stage.hidden)return;
   stage.classList.remove('running');mute.hidden=pause.hidden=true;
-  q('.pass p').textContent='Playback interrupted. Tap Enter to retry.';
+  q('.pass p').textContent='Playback interrupted. Tap the guard to retry.';
  }
  function launch(){
   if(film.error)film.load();
@@ -204,7 +377,7 @@ html.screening{overflow:hidden}
   film.play().catch(e=>{if(e.name!=='AbortError')fail()});
  }
  film.onplaying=()=>{
-  stage.classList.add('running');mute.hidden=pause.hidden=false;
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(animate);stage.classList.add('running');mute.hidden=pause.hidden=false;
   pause.textContent='Pause';mute.focus({preventScroll:true});
  };
  film.onpause=()=>pause.textContent='Resume';
