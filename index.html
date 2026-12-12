@@ -811,7 +811,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const label=()=>music.textContent=film.muted||film.paused?'♫ Music off':'♫ Music on';
  function background(){
   setupGain();setMusicLevel(resumeVolume);
-  if(film.currentTime<44.15)film.currentTime=44.15;
+  // Continue the same musical passage through the resume transition.
   film.play().then(label).catch(label)
  }
  music.onclick=()=>{
