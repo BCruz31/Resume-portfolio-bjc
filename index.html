@@ -8,6 +8,7 @@
 
 .montage{animation:montageout .5s 11.25s both}#montageVideo{width:100%;height:100%;object-fit:contain}.playing .a{animation:cinema 1.5s 11.75s both}.playing .b{animation:cinema 2.5s 13.25s both}.playing .c{animation:cinema 2.5s 15.75s both}#intro.playing{animation:introexit .8s 18.25s forwards}.gallery{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}@media(max-width:700px){.gallery{grid-template-columns:1fr}}
 #current:checked~details[data-group="past"],#past:checked~details[data-group="current"]{display:none!important}.tabs label{touch-action:manipulation}summary{list-style:none}summary::-webkit-details-marker{display:none}#stage .invite{background:#fff!important;color:#111!important;border:0!important;border-radius:18px!important;text-shadow:none!important;box-shadow:0 3px 12px #0008;position:absolute;bottom:auto;top:-18%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 18px;font-size:15px;font-weight:700}#stage .invite::after{content:'';position:absolute;top:100%;left:50%;border:10px solid transparent;border-top-color:#fff;transform:translateX(-50%)}
+ #stage .invite{background:white!important;color:#111!important;border-radius:18px!important;letter-spacing:0!important;font-size:16px!important} #stage .invite::after{border-top-color:white!important}
 </style><style>
 #intro .a{animation:cinema 2s 0s both;z-index:3;font-size:clamp(13px,3vw,24px)}
 #intro .b{animation:cinema 4s 9.2s both;z-index:3}
@@ -185,7 +186,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
 </script><dialog><button id="close">Close ×</button><img alt="Expanded project photograph"/></dialog><script>const vs=document.querySelectorAll('.gallery video');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.5});vs.forEach(v=>io.observe(v));}</script><button type="button" id="music">♫ Music off</button><div id="stage" hidden role="dialog" aria-modal="true" aria-label="Benjamin J. Cruz showreel">
 <audio preload="auto" src="gallery-mix.mp3"></audio><canvas aria-label="Walk backstage to three consoles overlooking a dancing performer, moving lights and a synchronized LED show"></canvas><div class="mark"><small>BENJAMIN J. CRUZ</small>BACKSTAGE ACCESS</div><div class="pass"><button id="enter" aria-label="Show credentials to security and enter backstage">
 <canvas id="sprite" width="576" height="630" aria-hidden="true"></canvas>
-<span class="invite">Credentials, please.</span></button><p role="status">Tap to show credentials · Sound on</p></div><div class="controls"><button hidden id="silence">Mute</button><button hidden id="pause">Pause</button><button id="bypass">Skip to résumé</button></div>
+<span class="invite">Got Credentials?🤨</span></button><p role="status">Tap to show credentials · Sound on</p></div><div class="controls"><button hidden id="silence">Mute</button><button hidden id="pause">Pause</button><button id="bypass">Skip to résumé</button></div>
 <div class="meter"></div></div>
 <script>
 (()=>{
@@ -676,10 +677,10 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   p(ink,15,71,12,56,20,45,39,40,59,40,77,45,85,57,81,79,71,76,70,87,25,87,24,70);
   p('#111216',18,57,24,49,44,44,69,48,78,56,69,81,27,81);
   p('#24262b',23,55,35,46,44,51,46,75,31,73);
-  p('#42454b',27,54,31,49,43,55,39,58);
+  p('#292929',27,54,31,49,43,55,39,58);
   p('#24262b',50,56,67,48,72,61,65,75,50,77);
   p(ink,30,45,43,42,49,51,60,42,69,46,49,64);
-  p('#242424',35,48,49,60,64,48,49,63);
+  p('#111216',35,48,49,60,64,48,49,63);
   r(29,76,38,6,ink);r(43,76,11,6,'#252525');
   for(let x of [28,57]){r(x,74,10,11,ink);r(x+1,75,8,4,mid);r(x+4,78,2,2,edge)}
 
@@ -730,7 +731,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
     p('#24262b',14,59,20,48,32,46,34,57,19,64);p('#42454b',14,58,21,48,31,46,25,51);p('#161616',16,57,32,53,33,56,17,61);
   hand(fx,fy,false);
   // Final chest lettering above all shirt layers, clear of the hanging pass.
-  d.save();d.fillStyle='#fff';d.font='bold 7px sans-serif';d.textAlign='center';d.textBaseline='middle';d.fillText('SECURITY',49,54,43);d.restore();
+  d.save();d.fillStyle='#fff';d.font='900 8px sans-serif';d.textAlign='center';d.textBaseline='middle';d.fillText('SECURITY',49,55,40);d.restore();
   d.restore();
   if(b){
    let x=11-(10-b)*3,y=185-b*17;
