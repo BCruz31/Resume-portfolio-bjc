@@ -113,7 +113,7 @@ html.screening{overflow:hidden}
 #stage.running>canvas{filter:none}
 #stage button{cursor:pointer;touch-action:manipulation;color:white;font:600 13px system-ui;border-radius:24px;border:1px solid #ffffff50;background:#06090cde;min-height:44px;padding:0 15px}
 #stage #enter{position:absolute;left:50%;transform:translateX(-50%);top:32%;width:min(65vw,26vh);height:60%;border:0;padding:0;background:none;outline-offset:-6px}
-#stage #sprite{position:absolute;inset:0;width:100%;height:166.667%;top:-23.81%;object-fit:fill;object-position:center top;image-rendering:pixelated;pointer-events:none}#stage #enter:focus:not(:focus-visible){outline:none} #music{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:2000;border-radius:18px;padding:9px 12px;font:600 12px system-ui;background:#101a28;color:#a9eaff;border:1px solid #365b77}html.screening #music{display:none}@media print{#music{display:none}}
+ #stage #sprite{position:absolute;inset:0;left:-50%;width:200%;height:166.667%;top:-23.81%;object-fit:fill;object-position:center top;image-rendering:pixelated;pointer-events:none}#stage #enter:focus:not(:focus-visible){outline:none} #music{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:2000;border-radius:18px;padding:9px 12px;font:600 12px system-ui;background:#101a28;color:#a9eaff;border:1px solid #365b77}html.screening #music{display:none}@media print{#music{display:none}}
 #stage .invite{position:absolute;top:-21%;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap;padding:13px 21px;font:900 14px system-ui;letter-spacing:.1em;background:#ffc33e;color:#141619;border-radius:5px;box-shadow:0 5px 18px #0009}
 #stage .mark{position:absolute;top:max(5%,env(safe-area-inset-top));width:100%;font:900 clamp(24px,7vmin,58px)/1.12 system-ui;letter-spacing:-.03em}
 #stage .mark small{display:block;font:700 12px monospace;color:#ffca49;letter-spacing:.17em;margin-bottom:9px}
@@ -183,7 +183,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
 })();
 </script><dialog><button id="close">Close ×</button><img alt="Expanded project photograph"/></dialog><script>const vs=document.querySelectorAll('.gallery video');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.5});vs.forEach(v=>io.observe(v));}</script><button type="button" id="music">♫ Music off</button><div id="stage" hidden role="dialog" aria-modal="true" aria-label="Benjamin J. Cruz showreel">
 <audio preload="auto" src="gallery-mix.mp3"></audio><canvas aria-label="Walk backstage to three consoles overlooking a dancing performer, moving lights and a synchronized LED show"></canvas><div class="mark"><small>BENJAMIN J. CRUZ</small>BACKSTAGE ACCESS</div><div class="pass"><button id="enter" aria-label="Fist bump security to enter backstage with sound">
-<canvas id="sprite" width="96" height="210" aria-hidden="true"></canvas>
+<canvas id="sprite" width="192" height="210" aria-hidden="true"></canvas>
 <span class="invite">FIST BUMP <b>→</b></span></button><p role="status">Tap the guard · Sound on · 44 sec</p></div><div class="controls"><button hidden id="silence">Mute</button><button hidden id="pause">Pause</button><button id="bypass">Skip to résumé</button></div>
 <div class="meter"></div></div>
 <script>
@@ -619,7 +619,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
 }
  const sprite=q('#sprite'),d=sprite.getContext('2d');
  function guard(time){
-  d.setTransform(1,0,0,1,0,0);d.clearRect(0,0,96,210);d.translate(0,30);
+  d.setTransform(1,0,0,1,0,0);d.clearRect(0,0,192,210);d.translate(48,30);
   const ink='#100e21',navy='#202039',mid='#384467',edge='#708cb0',ice='#97e3f0',skin='#c16943',light='#f59e61',shade='#823d39',gold='#ffcb50',white='#fff2c6';
   const r=(x,y,w,h,a)=>{d.fillStyle=a;d.fillRect(Math.round(x),Math.round(y),w,h)};
   function p(color,...v){
@@ -640,10 +640,11 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    r(-7,2,9,2,ink);r(1,1,7,4,player?edge:skin);r(1,1,6,2,player?ice:light);d.restore()
   }
   const n=Math.floor(time<firstHit?5*time/firstHit:5+15*(time-firstHit)/(2*beatLength)),b=[0,1,3,6,9,10,10,10,10,10,7,3][n]||0;
-  const out=Math.min(1,Math.max(0,(n-12)/8)),step=Math.round(out*90);
-  d.save();d.translate(step,Math.round(Math.sin(out*4*Math.PI)*2));
+  const out=Math.min(1,Math.max(0,(time-cue(1))/(cue(4)-cue(1)))),step=Math.round(42*out*out*(3-2*out));
+  const stride=Math.sin(out*4*Math.PI)*Math.sin(out*Math.PI);
+  d.save();d.translate(step,-Math.round(Math.abs(stride)*2));
   for(let a of [-1,1]){
-   d.save();d.translate(48,82);d.scale(a*1.14,2.26);d.translate(0,-82);
+   d.save();d.translate(48+a*stride*5,82-Math.max(0,a*stride)*3);d.scale(a*1.14,2.26);d.translate(0,-82);
    p(ink,-1,77,19,77,23,91,22,109,30,115,30,120,5,120,4,104,-1,94);
    p(navy,2,82,17,82,21,92,18,103,9,102,4,95);
    p(mid,5,86,18,83,19,88,12,95,19,92,15,99,8,98);
@@ -724,7 +725,8 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    stage.style.opacity=1-u*u*(3-2*u);
   }
   if(now-lastDraw>31){
-   sprite.hidden=seconds>=cue(2);
+   sprite.hidden=seconds>=cue(5);
+   sprite.style.opacity=String(1-Math.max(0,Math.min(1,(seconds-cue(4))/(cue(5)-cue(4)))));
    if(!sprite.hidden)guard(seconds);
    render(seconds);
    q('.meter').style.transform='scaleX('+seconds/44+')';
@@ -746,7 +748,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  function show(){
   document.documentElement.classList.add('screening');
   document.querySelectorAll('header,main').forEach(el=>el.inert=true);
-  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=false;guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
+  stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=false;sprite.style.opacity="1";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
  }
  function close(){
   if(stage.hidden)return;
