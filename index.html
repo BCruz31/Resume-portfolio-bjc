@@ -364,26 +364,46 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   }
   wall(-2,0,18,2,1,'#070c15');wall(-2,.95,18,2,1,blue)
  }
- function guest(x,z,id,walk=false){
+ function guest(x,z,id,direction=0){
   let p=point(x,0,z);if(p[2]<.45)return;
-  let [u,v]=project(p),size=f/p[2],a=walk?Math.sin(t*5+id):0;
+  let [u,v]=project(p),size=f/p[2];
   if(u<-size||u>w+size)return;
   c.save();c.translate(u,v);c.scale(size,-size);c.lineCap='round';c.lineJoin='round';
   const dark=id%2?'#080917':'#111322',trim=id%2?blue:pink;
   function stroke(width,pts,color=dark){
    c.beginPath();for(let xy of pts)c.lineTo(...xy);c.strokeStyle=color;c.lineWidth=width;c.stroke()
   }
-  c.scale(1,.98+.055*Math.cos(id*3));
-  for(let d of [-1,1]){
-   stroke(.14,[[d*.1,.89],[d*(.12+.11*a),.47],[d*(.16+.2*a),.08+.16*Math.max(0,-d*a)]]);
-   const waving=!walk&&id%3===0&&d>0;
-   stroke(.105,[[d*.19,1.39],[d*(.29+.09*a),waving?1.63:1.13],[d*(.32-.16*a),waving?1.93+.07*Math.sin(t*3):.93]])
+  const height=.98+.055*Math.cos(id*3);
+  c.scale(1,height);
+  // Project depth into the same local coordinates as the torso.
+  function joint(dx,y,dz){
+   const [sx,sy]=project(point(x+dx,y*height,z+dz));
+   return [(sx-u)/size,(v-sy)/(size*height)]
   }
+  const stride=direction*(z*2*pi/.96)+id;
+  const bob=direction ? .021*Math.sin(stride)**2:0;
+  for(let d of [-1,1]){
+   if(!direction){
+    const waving=id>=0&&id%3===0&&d>0;
+    stroke(.14,[[d*.1,.89],[d*.12,.47],[d*.16,.08]]);
+    stroke(.105,[[d*.19,1.39],[d*.26,waving?1.63:1.12],[d*.27,waving?1.93+.07*Math.sin(t*3):.88]]);
+    continue
+   }
+   const phase=stride+(d<0?pi:0);
+   const forward=direction*Math.cos(phase),lift=Math.max(0,-Math.sin(phase));
+   const swing=-forward;
+   stroke(.14,[[d*.1,.89+bob],joint(d*.105,.48+.045*lift,.12*forward+.11*direction*lift),joint(d*.11,.075+.095*lift,.225*forward)]);
+   const shoulder=[d*.18,1.39+bob];
+   const elbow=joint(d*.235,1.105+bob+.025*swing*swing,.105*swing);
+   const wrist=joint(d*.245,.85+bob+.055*swing*swing,.20*swing+.055*direction);
+   stroke(.105,[shoulder,elbow,wrist]);
+  }
+  c.translate(0,bob);
   stroke(.38,[[0,.97],[0,1.34]]);
   c.beginPath();c.ellipse(0,1.63,.14,.17,0,0,pi*2);c.fillStyle=dark;c.fill();
   stroke(.012,[[-.14,1.65],[-.1,1.77],[0,1.81]],trim);
   stroke(.016,[[-.2,1.33],[-.19,1.46],[-.1,1.51]],trim);
-  if(walk||id<0){c.fillStyle='#afb8c9';c.font='bold .078px monospace';c.textAlign='center';c.scale(1,-1);c.fillText('CREW',0,-1.26)}
+  if(id<0){c.fillStyle='#afb8c9';c.font='bold .078px monospace';c.textAlign='center';c.scale(1,-1);c.fillText('CREW',0,-1.26)}
   c.restore()
  }
  function platform(){
@@ -590,8 +610,8 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
     for(let x of [-5.5,-5.05])wall(x,.51,j,x+.055,.77,'#a6afba')
    }
    for(let x of [-5.11,-2.89])line([x,3.16,7],[x,4,7],.027,'#8494a1');
-   if(t<1){guest(-4.73,-9,-3,true);guest(-3.39,-7,-2);guest(-4.55,-14.95,-7);guest(-3.36,-15.35,-8);guest(-3.45,-1,-4);guest(-4.74,-3+t*.17,-5,true)}
-   guest(-3.08,8.3,-2);guest(-3.35,7.7,-1);guest(-4.75,5+Math.max(0,t)*.57,-3,true);guest(-3.13,6.7-Math.max(0,t)*.43,-5,true);guest(-4.86,3.1,-7);guest(-3.35,2.65,-8);
+   if(t<1){guest(-4.73,-9,-3);guest(-3.39,-7,-2);guest(-4.55,-14.95,-7);guest(-3.36,-15.35,-8);guest(-3.45,-1,-4);guest(-4.74,-3+t*.32,-5,1)}
+   guest(-3.08,8.3,-2);guest(-3.35,7.7,-1);guest(-4.75,5+Math.max(0,t)*.57,-3,t>0?1:0);guest(-3.13,6.7-Math.max(0,t)*.43,-5,t>0?-1:0);guest(-4.86,3.1,-7);guest(-3.35,2.65,-8);
    if(t>-5&&t<6.2)sign(-4,2.84,7,2.55,.84,'01  /  BACKSTAGE','CREW LEADERSHIP',amber)
   }
   let v=c.createRadialGradient(w/2,h*.47,w*.18,w/2,h*.47,Math.max(w,h)*.77);v.addColorStop(0,'#00000000');v.addColorStop(1,'#01040bcc');c.fillStyle=v;c.fillRect(0,0,w,h);trailerCard(seconds);
