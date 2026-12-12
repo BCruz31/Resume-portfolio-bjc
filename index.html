@@ -772,6 +772,11 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const render=venue(q('canvas'));
  let frame,lastDraw=0;
  const revealStart=cue(54),resumeAt=cue(57);
+ const fadeStart=cue(45),resumeVolume=.28;
+ let audioContext, musicGain;
+ function setupGain(){if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{audioContext=new AC();musicGain=audioContext.createGain();audioContext.createMediaElementSource(film).connect(musicGain);musicGain.connect(audioContext.destination);}catch(e){musicGain=null;}}}if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{});}
+ function setMusicLevel(level){if(musicGain)musicGain.gain.setTargetAtTime(level,audioContext.currentTime,.08);else film.volume=level;}
+ function fadeMusic(seconds){const u=Math.max(0,Math.min(1,(seconds-fadeStart)/(resumeAt-fadeStart)));setMusicLevel(1+(resumeVolume-1)*u*u*(3-2*u));}
  function prepareResume(){
   window.scrollTo({top:0,left:0,behavior:'instant'});
   document.querySelectorAll('#profile .scroll-reveal').forEach(el=>el.classList.add('is-shown'));
@@ -779,6 +784,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  function animate(now){
   if(stage.hidden)return;
   const seconds=film.currentTime;
+  fadeMusic(seconds);
   if(seconds>=resumeAt){close();return}
   if(seconds>=revealStart){
    const u=(seconds-revealStart)/(resumeAt-revealStart);
@@ -797,6 +803,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const music=document.querySelector('#music');
  const label=()=>music.textContent=film.muted||film.paused?'♫ Music off':'♫ Music on';
  function background(){
+  setupGain();setMusicLevel(resumeVolume);
   if(film.currentTime<44.15)film.currentTime=44.15;
   film.play().then(label).catch(label)
  }
@@ -824,6 +831,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   q('.pass p').textContent='Playback interrupted. Tap the guard to retry.';
  }
  function launch(){
+  setupGain();setMusicLevel(1);
   if(film.error)film.load();
   film.currentTime=0;mute.textContent=film.muted?'Unmute':'Mute';
   q('.pass p').textContent='Loading trailer…';
