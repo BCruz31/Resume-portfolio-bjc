@@ -780,23 +780,13 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  let frame,lastDraw=0;
  const revealStart=cue(54),resumeAt=cue(57);
  const fadeStart=cue(49),resumeVolume=.28;
- let audioContext, musicGain;
- function setupGain(){if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(AC){try{audioContext=new AC();musicGain=audioContext.createGain();audioContext.createMediaElementSource(film).connect(musicGain);musicGain.connect(audioContext.destination);}catch(e){musicGain=null;}}}if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{});}
- function setMusicLevel(level){if(musicGain)musicGain.gain.setTargetAtTime(level,audioContext.currentTime,.08);else film.volume=level;}
- let fadeScheduled=false;
- function fadeMusic(seconds){
-  const u=Math.max(0,Math.min(1,(seconds-fadeStart)/(resumeAt-fadeStart)));
-  const level=Math.pow(resumeVolume,u);
-  if(musicGain&&audioContext.state==='running'){
-   if(!fadeScheduled&&seconds>=fadeStart){
-    const now=audioContext.currentTime;
-    musicGain.gain.cancelScheduledValues(now);
-    musicGain.gain.setValueAtTime(level,now);
-    musicGain.gain.exponentialRampToValueAtTime(resumeVolume,now+Math.max(.01,(resumeAt-seconds)/film.playbackRate));
-    fadeScheduled=true;
-   }
-  }else film.volume=level;
+ let audioContext,musicGain,fadeScheduled=false;
+ function setupGain(){
+  if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioContext=new AC();musicGain=audioContext.createGain();musicGain.connect(audioContext.destination);audioContext.createMediaElementSource(film).connect(musicGain);}}
+  return audioContext?.resume();
  }
+ function setMusicLevel(level){if(musicGain){const n=audioContext.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setValueAtTime(level,n);}else film.volume=level;}
+ function fadeMusic(seconds){const u=Math.max(0,Math.min(1,(seconds-fadeStart)/(resumeAt-fadeStart)));const level=1-(1-resumeVolume)*u;if(musicGain){const n=audioContext.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setTargetAtTime(level,n,.025);}else film.volume=level;}
  function prepareResume(){
   window.scrollTo({top:0,left:0,behavior:'instant'});
   document.querySelectorAll('#profile .scroll-reveal').forEach(el=>el.classList.add('is-shown'));
@@ -823,7 +813,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const music=document.querySelector('#music');
  const label=()=>music.textContent=film.muted||film.paused?'♫ Music off':'♫ Music on';
  function background(){
-  setupGain();if(!fadeScheduled)setMusicLevel(resumeVolume);
+  setupGain();setMusicLevel(resumeVolume);
   // Continue the same musical passage through the resume transition.
   film.play().then(label).catch(label)
  }
@@ -850,8 +840,9 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   stage.classList.remove('running');mute.hidden=pause.hidden=true;
   q('.pass p').textContent='Playback interrupted. Tap the guard to retry.';
  }
- function launch(){
-  setupGain();fadeScheduled=false;if(musicGain)musicGain.gain.cancelScheduledValues(audioContext.currentTime);setMusicLevel(1);
+ async function launch(){
+  try{await setupGain();}catch(e){console.error(e);}
+  fadeScheduled=false;setMusicLevel(1);
   if(film.error)film.load();
   film.currentTime=0;mute.textContent=film.muted?'Unmute':'Mute';
   q('.pass p').textContent='Loading trailer…';
@@ -862,7 +853,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   pause.textContent='Pause';mute.focus({preventScroll:true});
  };
  film.onpause=()=>{if(musicGain&&!stage.hidden){musicGain.gain.cancelScheduledValues(audioContext.currentTime);musicGain.gain.setValueAtTime(Math.pow(resumeVolume,Math.max(0,Math.min(1,(film.currentTime-fadeStart)/(resumeAt-fadeStart)))),audioContext.currentTime);fadeScheduled=false;}label();pause.textContent='Resume'};
- film.ontimeupdate=()=>{if(stage.hidden||film.seeking||!stage.classList.contains('running'))return;if(film.currentTime>=resumeAt){close();return}q('.meter').style.transform='scaleX('+film.currentTime/resumeAt+')'};
+ film.ontimeupdate=()=>{if(stage.hidden||film.seeking||!stage.classList.contains('running'))return;fadeMusic(film.currentTime);if(film.currentTime>=resumeAt){close();return}q('.meter').style.transform='scaleX('+film.currentTime/resumeAt+')'};
  film.onended=()=>{if(!stage.hidden)close();film.currentTime=44.15;if(!film.muted)background();else label()};
  film.onerror=fail;
  pause.onclick=()=>film.paused?film.play().catch(e=>{if(e.name!=='AbortError')fail()}):film.pause();
