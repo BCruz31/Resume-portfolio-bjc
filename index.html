@@ -842,6 +842,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  const music=document.querySelector('#music');
  const label=()=>music.textContent=film.muted||film.paused?'♫ Music off':'♫ Music on';
  function background(){
+  if(film.ended){label();return;}
   setupGain();if(film.currentTime<resumeAt)film.currentTime=resumeAt;setMusicLevel(resumeVolume);
   // Continue the same musical passage through the resume transition.
   film.play().then(label).catch(label)
@@ -884,7 +885,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  };
  film.onpause=()=>{if(musicGain&&!stage.hidden){musicGain.gain.cancelScheduledValues(audioContext.currentTime);musicGain.gain.setValueAtTime(Math.pow(resumeVolume,Math.max(0,Math.min(1,(film.currentTime-fadeStart)/(fadeEnd-fadeStart)))),audioContext.currentTime);fadeScheduled=false;}label();pause.textContent='Resume'};
  film.ontimeupdate=()=>{if(stage.hidden||film.seeking||!stage.classList.contains('running'))return;fadeMusic(film.currentTime);if(film.currentTime>=resumeAt){close();return}q('.meter').style.transform='scaleX('+film.currentTime/resumeAt+')'};
- film.onended=()=>{if(!stage.hidden)close();film.currentTime=44.15;if(!film.muted)background();else label()};
+ film.onended=()=>{if(!stage.hidden)close();film.pause();label()};
  film.onerror=fail;
  pause.onclick=()=>film.paused?film.play().catch(e=>{if(e.name!=='AbortError')fail()}):film.pause();
  mute.onclick=()=>{film.muted=!film.muted;mute.textContent=film.muted?'Unmute':'Mute'};
