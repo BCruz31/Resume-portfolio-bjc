@@ -306,7 +306,8 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
  function screen(x,y,z,width,height){
   let p=point(x,y,z);if(p[2]<1)return;
   let [u,v]=project(p),a=width*f*co/p[2],b=height*f/p[2];
-  c.drawImage(feed,u-a/2,v-b/2,a,b)
+  const clip=z===38?motionPosters[Math.floor(Math.max(0,musicBeat-30)/4)%4]:null;
+  if(clip&&clip.readyState>=2&&clip.videoWidth){const ratio=Math.min(clip.videoWidth/a,clip.videoHeight/b),sw=a*ratio,sh=b*ratio;c.drawImage(clip,(clip.videoWidth-sw)/2,(clip.videoHeight-sh)/2,sw,sh,u-a/2,v-b/2,a,b)}else c.drawImage(feed,u-a/2,v-b/2,a,b)
  }
  function performer(){
   let phase=musicBeat*pi,s=Math.sin(phase),bounce=Math.abs(Math.cos(phase)),dir=Math.cos(phase*.5);
@@ -526,7 +527,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   img.addEventListener('load',()=>{if(!introStage.hidden&&!introStage.classList.contains('running'))requestAnimationFrame(()=>render(0));});
   img.src=src;return paper
  });
- const motionPosters=["ScreenRecording_12-12-2026%2014-00-11_1-converted%202.mp4","ScreenRecording_12-12-2026%2014-01-09_1-converted%202.mp4","ScreenRecording_12-12-2026%2014-05-33_1-converted%202.mp4","backstage.mp4","reel.mp4"].map((src,i)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='none';v.loop=true;v.dataset.src=src;return v});
+ const motionPosters=["IMG_1586-converted.mp4","IMG_4387-converted.mp4","IMG_5056-converted.mp4","IMG_1559-converted.mp4","ScreenRecording_12-12-2026%2014-05-33_1-converted%202.mp4"].map((src,i)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='none';v.loop=true;v.dataset.src=src;return v});
  function updateMotionPosters(){motionPosters.forEach((v,i)=>{if(v.readyState<2)return;const paper=prints[i*2+1],b=paper.getContext('2d');const scale=Math.max(274/v.videoWidth,327/v.videoHeight),sw=274/scale,sh=327/scale;b.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,13,13,274,327)})}
  const introStage=document.getElementById('stage');introStage.querySelector('#enter').addEventListener('click',()=>motionPosters.forEach((v,i)=>setTimeout(()=>{if(introStage.hidden)return;if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{})},900+i*1100)));const watchPosters=new MutationObserver(()=>{if(introStage.hidden)motionPosters.forEach(v=>v.pause())});watchPosters.observe(introStage,{attributes:true,attributeFilter:['hidden']});
  function posters(){
