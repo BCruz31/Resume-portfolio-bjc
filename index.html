@@ -898,9 +898,8 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
 <h2 id="mail-heading">Email Benjamin J. Cruz</h2>
 <a href="mailto:BenjaminJCruz5@gmail.com">Default mail app</a>
 <a href="googlegmail:///co?to=BenjaminJCruz5%40gmail.com">Gmail app</a>
-<a href="ms-outlook://compose?to=BenjaminJCruz5%40gmail.com">Outlook app</a>
-<a href="ms-outlook://compose?to=BenjaminJCruz5%40gmail.com">Microsoft 365 (Outlook app)</a>
-<a href="ymail://mail/compose?to=BenjaminJCruz5%40gmail.com">Yahoo Mail app</a>
+<a href="ms-outlook://compose?to=BenjaminJCruz5%40gmail.com">Microsoft 365</a>
+<a href="ymail://mail/compose?to=BenjaminJCruz5%40gmail.com" id="yahoo-app">Yahoo Mail app</a>
 <p><small>Choose an installed mail app. If it does not open, use your default mail app or copy the address.</small></p>
 <button type="button" id="copy-email" aria-live="polite">Copy email address</button>
 <input hidden readonly aria-label="Email address">
@@ -919,7 +918,9 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   copy.textContent='Copy email address';
   box.showModal();
  };
- box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>box.close()));
+ box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(a.id!=='yahoo-app')box.close()}));
+ const yahoo=box.querySelector('#yahoo-app');
+ if(yahoo)yahoo.addEventListener('click',()=>{copy.textContent='If Yahoo Mail does not open, copy email address';});
  copy.onclick=async()=>{
   try{await navigator.clipboard.writeText(field.value);copy.textContent='Email address copied'}
   catch{field.hidden=false;field.focus();field.select();copy.textContent='Select and copy the address below'}
