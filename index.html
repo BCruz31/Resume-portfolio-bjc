@@ -476,7 +476,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    wall(x-.37,1,40,x+.37,top,'#24155b');
    for(let j=0;j<12;j++)wall(x-.37,1+j*(top-1)/12,40,x+.37,1.07+j*(top-1)/12,col)
   }
-  visuals(beat);screen(0,5.25,38,13.8,6.9);
+  screen(0,5.25,38,13.8,6.9);
   for(let i=-4;i<=4;i++){
    let x=i*2.2,ex=x+Math.sin(musicBeat*pi/4+i)*(7+beat),col=i%2?blue:pink;
    c.globalCompositeOperation='lighter';
@@ -614,7 +614,7 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   const look=angle-X*.045*sweep;si=Math.sin(look);co=Math.cos(look);
   f*=1+.12*sweep*(.5-.5*Math.cos((musicBeat-56)*pi/8));
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const shake=ease(9,13)*(1-ease(19,22))*(.65*pulse+.35*hit);X+=.012*shake*Math.sin(musicBeat*31);cy+=h*.0035*shake*Math.cos(musicBeat*27);}
-  if(t>6)stage();
+  if(t>6){visuals(.55*pulse+.45*hit);stage();}
   floor(-15,0,-20,15,18,'#111927');
   for(let j=-20;j<18;j++)floor(-10,0,j,10,j+.022,'#2c3541');
   for(let x of [-5.2,-2.8])floor(x,0,-20,x+.04,9,amber);
