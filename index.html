@@ -322,11 +322,18 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   function limb(width,...pts){
    c.lineWidth=width;c.strokeStyle=ink;c.beginPath();for(let [x,y] of pts)c.lineTo(x,y);c.stroke()
   }
-  let hip=1.03-.17*bounce,chest=hip+.76,lean=.23*s;
+  let hip=1.03-.08*bounce,chest=hip+.76,lean=.23*s;
   for(let d of [-1,1]){
-   let lift=(move>0 && move<1 ? .35 : .065)*Math.max(0,d*s)**3,foot=d*(.48+.13*bounce),knee=foot*.82+d*.2*bounce;
-   limb(.275,[d*.13,hip],[knee,.56+lift],[foot,.12+lift]);
-   limb(.18,[foot,.1+lift],[foot+d*.22,.1+lift])
+   const stepping=move>0&&move<1;
+   const travel=stops[block+1]-stops[block];
+   const lead=d===Math.sign(travel);
+   const step=Math.max(0,Math.min(1,move*2-(lead?0:1)));
+   const smooth=step*step*(3-2*step);
+   const foot=d*.48+(stepping?stops[block]+travel*smooth-lateral:0);
+   const lift=stepping?.14*Math.sin(Math.PI*step):0;
+   const ankle=.12+lift,kneeX=(d*.13+foot)*.5+d*.07;
+   limb(.275,[d*.13,hip],[kneeX,(hip+ankle)*.5],[foot,ankle]);
+   limb(.18,[foot,.1+lift],[foot+d*.18,.1+lift]);
   }
   limb(.65,[0,hip+.14],[lean,chest-.12]);
   limb(.21,[lean-.22,chest-.1],[lean-.6,chest-.32],[lean-.05,chest+.19]);
