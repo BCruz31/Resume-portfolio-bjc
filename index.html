@@ -550,11 +550,11 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
   }
  }
  const cards=[
-  [8,13,'18+ YEARS','IN LIVE EVENTS','Audiovisual operations'],
-  [20,29,'CREW','LEADERSHIP','Recruiting  •  Scheduling  •  Training'],
-  [30,35,'TECHNICAL','PRODUCTION','Audio  •  Lighting  •  Staging'],
-  [35,40,'LED WALL','MAPPING','NovaLCT  •  Resolume'],
-  [40,44,'YOU ARE NOW','EXPERIENCING','']
+  [16,23,'18+ YEARS','IN LIVE EVENTS','Audiovisual operations'],
+  [24,31,'CREW','LEADERSHIP','Recruiting  •  Scheduling  •  Training'],
+  [32,39,'TECHNICAL','PRODUCTION','Audio  •  Lighting  •  Staging'],
+  [40,44,'LED WALL','MAPPING','NovaLCT  •  Resolume'],
+  [44,49,'YOU ARE NOW','EXPERIENCING','']
  ];
  function trailerCard(clock){
   for(let [start,end,first,second,caption] of cards){
@@ -568,12 +568,12 @@ main #experience .layout{grid-template-columns:minmax(0,1fr)}
    const size=Math.min(w*.078,h*.068)*(1+.055*Math.exp(-u*17)+u*.012);
    c.translate(w/2,h*.715);c.textAlign='center';c.textBaseline='middle';
    c.font='900 '+size+'px system-ui';c.fillStyle='white';c.fillText(first,0,-size*.58,w*.87);
-   if(u>=beatLength/2){
+   if(u>=beatLength){
     c.fillStyle=amber;c.fillText(second,0,size*.55,w*.87);
-    const span=size*.44*Math.min(1,(u-beatLength/2)*6);
+    const span=size*.44*Math.min(1,(u-beatLength)*6);
     c.fillRect(-span,size*1.42,span*2,2)
    }
-   if(u>=beatLength){
+   if(u>=2*beatLength){
     c.font='500 '+Math.max(size*.38,Math.min(w*.034,h*.028))+'px system-ui';c.fillStyle='#edeff4';c.fillText(caption,0,size*2.16,w*.88)
    }
    c.restore()
