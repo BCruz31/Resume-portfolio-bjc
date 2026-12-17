@@ -869,7 +869,7 @@ main .profile-copy .panel:last-child{border-color:var(--line)}
  }
  guard(0);
  const render=venue(q('canvas'));
- let frame,lastDraw=0;
+ let frame,lastDraw=0,silent=false,silentStart=0,silentElapsed=0,silentPaused=false;
  const revealStart=cue(54),resumeAt=cue(57);
  const fadeStart=cue(49),fadeEnd=cue(53),resumeVolume=1;
  let audioContext,musicGain,fadeScheduled=false;
@@ -884,7 +884,7 @@ main .profile-copy .panel:last-child{border-color:var(--line)}
  }
  function animate(now){
   if(stage.hidden)return;
-  const seconds=film.currentTime;
+  const seconds=silent?(silentElapsed+(silentPaused?0:(now-silentStart)/1000)):film.currentTime;
   if(seconds>=resumeAt){close();return}
   if(seconds>=revealStart){
    const u=(seconds-revealStart)/(resumeAt-revealStart);
@@ -897,7 +897,7 @@ main .profile-copy .panel:last-child{border-color:var(--line)}
    q('.meter').style.transform='scaleX('+seconds/resumeAt+')';
    lastDraw=now
   }
-  if(!film.paused)frame=requestAnimationFrame(animate)
+  if(silent?!silentPaused:!film.paused)frame=requestAnimationFrame(animate)
  }
  const film=stage.querySelector('audio'),enter=q('#enter'),mute=q('#silence'),pause=q('#pause'),skip=q('#bypass');
  const music=document.querySelector('#music');
@@ -913,14 +913,14 @@ main .profile-copy .panel:last-child{border-color:var(--line)}
  };
  
  function show(){
-  lastDraw=0;
+  lastDraw=0;silent=false;silentPaused=false;silentElapsed=0;
   document.documentElement.classList.add('screening');
   document.querySelectorAll('header,main').forEach(el=>el.inert=true);
   stage.style.opacity=1;stage.hidden=false;prepareResume();sprite.hidden=true;sprite.style.opacity="1";sprite.style.transform="none";guard(0);render(0);if(!matchMedia('(pointer: coarse)').matches)enter.focus({preventScroll:true});
  }
  function close(){
   if(stage.hidden)return;
-  prepareResume();stage.hidden=true;cancelAnimationFrame(frame);background();stage.classList.remove('running');
+  prepareResume();stage.hidden=true;cancelAnimationFrame(frame);if(!silent){try{background()}catch(e){label()}}stage.classList.remove('running');
   mute.hidden=pause.hidden=true;
   document.documentElement.classList.remove('screening');
   document.querySelectorAll('.gallery video[data-src]').forEach(v=>{if(!v.getAttribute('src'))v.addEventListener('pointerdown',()=>{v.src=v.dataset.src;v.play().catch(()=>{})},{once:true});});
@@ -930,26 +930,23 @@ main .profile-copy .panel:last-child{border-color:var(--line)}
  }
  function fail(){
   if(stage.hidden)return;
-  stage.classList.remove('running');mute.hidden=pause.hidden=true;
-  stage.style.opacity=1;guard(0);render(0);q('.pass p').textContent='Playback interrupted. Tap the guard to retry or skip to résumé.';
+  if(!stage.classList.contains('running')&&q('.pass p').textContent!=='Loading trailer…')return;
+  if(silent)return;silent=true;silentElapsed=film.currentTime||0;silentStart=performance.now();silentPaused=false;film.pause();cancelAnimationFrame(frame);stage.classList.add('running');mute.hidden=true;pause.hidden=false;pause.textContent='Pause';q('.pass p').textContent='Sound unavailable — playing silent trailer.';frame=requestAnimationFrame(animate);
  }
  async function launch(){
-  try{setupGain()?.catch(()=>{});}catch(e){console.error(e);}
-  fadeScheduled=false;setMusicLevel(1);
-  if(film.error)film.load();
-  film.currentTime=0;mute.textContent=film.muted?'Unmute':'Mute';
-  q('.pass p').textContent='Loading trailer…';
-  film.play().catch(e=>{if(e.name!=='AbortError')fail()});
+  silent=false;silentPaused=false;silentElapsed=0;q('.pass p').textContent='Loading trailer…';
+  try{if(film.error)film.load();film.currentTime=0;mute.textContent=film.muted?'Unmute':'Mute';await film.play();}catch(e){fail()}
+  setTimeout(()=>{if(!stage.hidden&&!stage.classList.contains('running'))fail()},4500);
  }
- film.onplaying=()=>{if(stage.hidden){label();return}
+ film.onplaying=()=>{if(silent){film.pause();return}if(stage.hidden){label();return}
   cancelAnimationFrame(frame);frame=requestAnimationFrame(animate);stage.classList.add('running');mute.hidden=pause.hidden=false;
   pause.textContent='Pause';mute.focus({preventScroll:true});
  };
- film.onpause=()=>{cancelAnimationFrame(frame);label();pause.textContent='Resume'};
+ film.onpause=()=>{if(silent)return;cancelAnimationFrame(frame);label();pause.textContent='Resume'};
  film.ontimeupdate=()=>{if(stage.hidden||film.seeking||!stage.classList.contains('running'))return;if(film.currentTime>=resumeAt){close();return}q('.meter').style.transform='scaleX('+film.currentTime/resumeAt+')'};
  film.onended=()=>{if(!stage.hidden)close();film.pause();label()};
  film.onerror=fail;
- pause.onclick=()=>film.paused?film.play().catch(e=>{if(e.name!=='AbortError')fail()}):film.pause();
+ pause.onclick=()=>{if(silent){if(silentPaused){silentStart=performance.now();silentPaused=false;pause.textContent='Pause';frame=requestAnimationFrame(animate)}else{silentElapsed+=(performance.now()-silentStart)/1000;silentPaused=true;cancelAnimationFrame(frame);pause.textContent='Resume'}return}if(film.paused)film.play().catch(fail);else film.pause()};
  mute.onclick=()=>{film.muted=!film.muted;mute.textContent=film.muted?'Unmute':'Mute'};
  enter.onclick=launch;skip.onclick=close;
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
