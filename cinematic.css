@@ -1,0 +1,49 @@
+/* Cinematic portfolio — scoped to résumé, not the opening film. */
+@media screen {
+:root{--ink:#101010;--surface:#191919;--line:#39342d;--gold:#d6b77c;--paper:#f5f1e9;--muted:#bdb8af}
+body{background:var(--ink);color:var(--paper);font:16px/1.6 system-ui,sans-serif}
+header{background:#101010;border-color:var(--line)}
+header nav{max-width:1200px;padding:20px 28px}
+header nav strong,header nav a{color:var(--gold)}
+header nav a{font-size:14px}
+html body main{max-width:1200px;padding:32px 28px!important}
+main section{margin-bottom:56px}
+main .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+main h2{font-size:clamp(26px,4vw,42px);font-weight:650;letter-spacing:-.045em}
+main p,main li{color:var(--muted);font-size:15px;line-height:1.65}
+main #profile .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)!important;min-height:380px;align-content:center;padding:clamp(24px,6vw,72px);background:#191919;border:1px solid var(--line);border-radius:4px}
+main #profile .hero img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;opacity:.48}
+main #profile .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101010 0%,#101010b0 45%,#10101022 100%);pointer-events:none}
+main #profile .hero h1{font-size:clamp(44px,8vw,100px)!important;line-height:.98;letter-spacing:-.065em;font-weight:750;margin:18px 0}
+main #profile .hero p{max-width:540px;color:var(--paper);font-size:17px;margin:18px 0 24px}
+main .panel,main details,main .tile{background:var(--surface);border:1px solid var(--line);border-radius:4px}
+main .stats strong,main summary small,main summary::after,main details h3{color:var(--gold)}
+main .stats small{color:var(--muted)}
+main .btn,main .tabs label,#music,#mail-options :is(a,button){background:var(--surface);color:var(--paper);border:1px solid var(--line);border-radius:4px;min-height:44px}
+main .btn:hover,main .tabs label:hover,main .btn:focus-visible,main .tabs label:focus-visible{border-color:var(--gold);color:var(--gold)}
+main #current:checked~.tabs label[for=current],main #past:checked~.tabs label[for=past],main #photos:checked~.tabs label[for=photos],main #videos:checked~.tabs label[for=videos],main #contact .contact-actions .btn:is(:hover,:focus-visible){background:var(--gold);color:var(--ink)}
+main :is(#experience,#digital,#contact){border-color:var(--line);padding-top:32px}
+main #experience details,main #digital .panel{padding:20px}
+main #portfolio .gallery{gap:16px}
+main #portfolio .tile img{height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--ink)}
+main #portfolio .tile div{padding:16px;font-size:14px}
+main #videos:checked~.gallery .tile[data-media=video]{flex-basis:calc((100% - 48px)/4)}
+main footer{border-color:var(--line);color:var(--muted)}
+#mail-options{background:var(--surface);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){
+header nav{padding:0 12px}
+header nav a{font-size:clamp(10px,3vw,13px)}
+html body main{padding:16px!important}
+main section{margin-bottom:36px}
+main #profile .hero{min-height:300px;padding:24px 18px}
+main #profile .hero h1{font-size:clamp(36px,10vw,58px)!important}
+main #profile .hero p{font-size:15px}
+main #profile .hero::after{background:linear-gradient(90deg,#101010ee,#10101055)}
+main #portfolio .gallery{gap:10px}
+main #portfolio .tile div{padding:10px}
+main #videos:checked~.gallery .tile[data-media=video]{flex-basis:76%}
+main #experience details,main #digital details{padding:14px}
+main .profile-copy .panel:last-child{border-color:var(--line)}
+}
+}
